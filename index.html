@@ -221,6 +221,8 @@
     .close:hover { background: rgba(18,59,50,.08); }
     .card-day { margin: 0;     color: #a44c61; font: 700 11px Arial, sans-serif; letter-spacing: .2em; text-transform: uppercase; }
     .card-icon { margin: 17px 0 8px; font-size: 54px; }
+    .surprise-photo { display: block; width: 100%; max-height: 340px; margin: 18px auto; border-radius: 10px; object-fit: contain; }
+    .surprise-photo[hidden] { display: none; }
     .card h2 { margin: 0 0 12px; color: var(--forest); font-size: 31px; font-weight: 400; }
     .card p:last-child { margin: 0; color: #58665c; font: 15px/1.7 Arial, sans-serif; }
 
@@ -291,6 +293,7 @@
       <button class="close" type="button" aria-label="Cerrar">×</button>
       <p class="card-day" id="modal-day"></p>
       <div class="card-icon" id="modal-icon" aria-hidden="true"></div>
+      <img class="surprise-photo" id="modal-photo" src="assets/erika.png" alt="Una foto especial de Erika" hidden>
       <h2 id="modal-title"></h2>
       <p id="modal-message"></p>
     </section>
@@ -321,11 +324,12 @@
       ["💋", "Vale por un beso", "Entrega este vale imaginario y cobra un beso cuando más te apetezca."],
       ["💝", "Un deseo en pareja", "Cada uno diga un deseo para el próximo año y piensen cómo pueden hacerlo realidad juntos."],
       ["💐", "Gracias por estar", "Dile gracias por algo pequeño que hace a menudo y que nunca quieres dar por sentado."],
-      ["❤️", "Lo mejor es compartir", "Celebren su historia con un abrazo, una sonrisa y estas palabras: me encanta estar contigo."]
+      ["❤️", "Te amo muchísimo, Erika", "Esta sorpresa es para ti: Te amo muchísimo, Erika."]
     ];
 
     const modal = document.querySelector("#surprise-modal");
     const closeButton = document.querySelector(".close");
+    const surprisePhoto = document.querySelector("#modal-photo");
     let lastDoor = null;
 
     document.querySelectorAll(".door").forEach((door) => {
@@ -338,6 +342,7 @@
         document.querySelector("#modal-icon").textContent = icon;
         document.querySelector("#modal-title").textContent = title;
         document.querySelector("#modal-message").textContent = message;
+        surprisePhoto.hidden = day !== 24;
         modal.hidden = false;
         closeButton.focus();
       });
