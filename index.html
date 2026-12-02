@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#672b42">
-  <title>24 días de amor · Calendario de Adviento</title>
+  <meta name="theme-color" content="#411d30">
+  <title>Calendario de Amor para Erika</title>
   <style>
     :root {
       color-scheme: light;
@@ -23,8 +23,8 @@
       min-height: 100vh;
       color: var(--ink);
       background:
-        radial-gradient(ellipse at 50% 0%, rgba(255,225,222,.14), transparent 55%),
-        linear-gradient(145deg, #78374f, var(--forest-deep));
+        linear-gradient(145deg, rgba(12, 8, 11, .2), rgba(12, 8, 11, .28)),
+        url("assets/fondo-amor.png") center / cover no-repeat fixed;
       font-family: Georgia, "Times New Roman", serif;
     }
 
@@ -64,11 +64,15 @@
 
     h1 {
       margin: 0;
-      font-size: clamp(42px, 8vw, 76px);
+      color: var(--cream);
+      font-size: clamp(32px, 7vw, 72px);
       font-weight: 400;
       letter-spacing: -.045em;
       line-height: 1;
+      text-shadow: 0 3px 22px rgba(0, 0, 0, .48);
     }
+
+    h1 .for-erika { color: #ffd1d4; font-size: .76em; font-style: italic; letter-spacing: .01em; }
 
     .intro {
       max-width: 470px;
@@ -252,9 +256,9 @@
   <main class="page">
     <div class="wrap">
       <header>
-        <p class="eyebrow">Un detalle para el corazón</p>
-        <h1>24 días<br>de amor</h1>
-        <p class="intro">Abre una ventana cada día y descubre una idea bonita para compartir, decir te quiero y celebrar el amor.</p>
+        <p class="eyebrow">Un detalle hecho para ti</p>
+        <h1>Calendario de Amor<br><span class="for-erika">para Erika</span></h1>
+        <p class="intro">Erika, abre una ventana cada día y descubre una sorpresa para celebrar todo el amor que siento por ti.</p>
         <div class="ornament" aria-hidden="true">♥</div>
       </header>
 
