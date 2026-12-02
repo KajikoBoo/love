@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#672b42">
+  <title>24 días de amor · Calendario de Adviento</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --forest: #672b42;
+      --forest-deep: #411d30;
+      --cream: #fff8f6;
+      --gold: #f3c1b6;
+      --red: #c75869;
+      --ink: #512e3d;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(255,225,222,.14), transparent 55%),
+        linear-gradient(145deg, #78374f, var(--forest-deep));
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .page {
+      position: relative;
+      min-height: 100vh;
+      overflow: hidden;
+      padding: 48px 24px 36px;
+      isolation: isolate;
+    }
+
+    .page::before, .page::after {
+      position: absolute;
+      z-index: -1;
+      color: rgba(255, 205, 211, .16);
+      font-size: clamp(130px, 22vw, 290px);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .page::before { content: "♥"; top: 10px; left: -70px; transform: rotate(-17deg); }
+    .page::after { content: "♥"; right: -72px; bottom: -34px; transform: rotate(20deg); }
+
+    .wrap { width: min(940px, 100%); margin: 0 auto; }
+
+    header { text-align: center; color: var(--cream); }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: #ffd1d4;
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(42px, 8vw, 76px);
+      font-weight: 400;
+      letter-spacing: -.045em;
+      line-height: 1;
+    }
+
+    .intro {
+      max-width: 470px;
+      margin: 18px auto 0;
+      color: rgba(255, 250, 240, .76);
+      font-family: Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 27px 0 23px;
+      color: var(--gold);
+      font-size: 16px;
+    }
+
+    .ornament::before, .ornament::after {
+      width: 56px;
+      height: 1px;
+      background: rgba(255, 209, 212, .45);
+      content: "";
+    }
+
+    .calendar {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .door {
+      position: relative;
+      display: grid;
+      min-height: 106px;
+      place-items: center;
+      overflow: hidden;
+      border: 1px solid rgba(255, 250, 240, .24);
+      border-radius: 5px 13px 5px 5px;
+      color: var(--cream);
+      background: #a64e68;
+      box-shadow: 0 5px 12px rgba(0, 0, 0, .13), inset 0 0 0 3px rgba(255,255,255,.035);
+      cursor: pointer;
+      font: inherit;
+      transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+
+    .door:nth-child(4n + 1) { background: #a8435a; }
+    .door:nth-child(4n + 2) { background: #e8a7a5; color: #542a3c; }
+    .door:nth-child(4n + 3) { background: #873e5c; }
+    .door:nth-child(4n) { background: #bd6175; }
+
+    .door::before {
+      position: absolute;
+      inset: 5px;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 3px 10px 3px 3px;
+      content: "";
+      pointer-events: none;
+    }
+
+    .door:hover {
+      z-index: 1;
+      transform: translateY(-4px) rotate(-1deg);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, .22);
+    }
+
+    .door:focus-visible { outline: 3px solid #ffd1d4; outline-offset: 3px; }
+
+    .number {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      opacity: .9;
+    }
+
+    .icon { font-size: 31px; filter: drop-shadow(0 2px 2px rgba(0,0,0,.12)); }
+    .door:nth-child(7n) .icon { font-size: 27px; }
+    .opened { background: #fff0ed !important; color: var(--forest) !important; }
+    .opened::before { border-color: rgba(103,43,66,.18); }
+    .opened .icon { font-size: 28px; }
+
+    .hint {
+      margin: 22px 0 0;
+      color: rgba(255, 250, 240, .64);
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: .04em;
+      text-align: center;
+    }
+
+    footer {
+      margin-top: 37px;
+      color: rgba(255, 250, 240, .65);
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      letter-spacing: .08em;
+      text-align: center;
+    }
+
+    .modal {
+      position: fixed;
+      z-index: 5;
+      inset: 0;
+      display: grid;
+      padding: 20px;
+      place-items: center;
+      background: rgba(6, 25, 21, .72);
+      backdrop-filter: blur(5px);
+    }
+
+    .modal[hidden] { display: none; }
+
+    .card {
+      position: relative;
+      width: min(410px, 100%);
+      padding: 42px 32px 35px;
+      border: 1px solid rgba(199, 88, 105, .38);
+      border-radius: 7px;
+      background: var(--cream);
+      box-shadow: 0 25px 80px rgba(0,0,0,.3);
+      text-align: center;
+      animation: arrive .25s ease-out;
+    }
+
+    @keyframes arrive {
+      from { opacity: 0; transform: translateY(10px) scale(.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .close {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      width: 36px;
+      height: 36px;
+      border: 0;
+      border-radius: 50%;
+      color: var(--forest);
+      background: transparent;
+      cursor: pointer;
+      font: 24px Arial, sans-serif;
+    }
+
+    .close:hover { background: rgba(18,59,50,.08); }
+    .card-day { margin: 0;     color: #a44c61; font: 700 11px Arial, sans-serif; letter-spacing: .2em; text-transform: uppercase; }
+    .card-icon { margin: 17px 0 8px; font-size: 54px; }
+    .card h2 { margin: 0 0 12px; color: var(--forest); font-size: 31px; font-weight: 400; }
+    .card p:last-child { margin: 0; color: #58665c; font: 15px/1.7 Arial, sans-serif; }
+
+    @media (max-width: 650px) {
+      .page { padding: 38px 15px 28px; }
+      .calendar { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
+      .door { min-height: 88px; }
+      .page::before { top: 70px; left: -100px; }
+      .page::after { right: -110px; }
+      footer { margin-top: 27px; }
+    }
+
+    @media (max-width: 360px) {
+      .calendar { gap: 7px; }
+      .door { min-height: 77px; }
+      .icon { font-size: 26px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="wrap">
+      <header>
+        <p class="eyebrow">Un detalle para el corazón</p>
+        <h1>24 días<br>de amor</h1>
+        <p class="intro">Abre una ventana cada día y descubre una idea bonita para compartir, decir te quiero y celebrar el amor.</p>
+        <div class="ornament" aria-hidden="true">♥</div>
+      </header>
+
+      <section class="calendar" aria-label="Calendario de Adviento del amor">
+        <button class="door" type="button" data-day="1"><span class="number">1</span><span class="icon" aria-hidden="true">♥</span></button>
+        <button class="door" type="button" data-day="2"><span class="number">2</span><span class="icon" aria-hidden="true">💌</span></button>
+        <button class="door" type="button" data-day="3"><span class="number">3</span><span class="icon" aria-hidden="true">🌹</span></button>
+        <button class="door" type="button" data-day="4"><span class="number">4</span><span class="icon" aria-hidden="true">💕</span></button>
+        <button class="door" type="button" data-day="5"><span class="number">5</span><span class="icon" aria-hidden="true">💋</span></button>
+        <button class="door" type="button" data-day="6"><span class="number">6</span><span class="icon" aria-hidden="true">💗</span></button>
+        <button class="door" type="button" data-day="7"><span class="number">7</span><span class="icon" aria-hidden="true">🕯️</span></button>
+        <button class="door" type="button" data-day="8"><span class="number">8</span><span class="icon" aria-hidden="true">💞</span></button>
+        <button class="door" type="button" data-day="9"><span class="number">9</span><span class="icon" aria-hidden="true">🌷</span></button>
+        <button class="door" type="button" data-day="10"><span class="number">10</span><span class="icon" aria-hidden="true">💘</span></button>
+        <button class="door" type="button" data-day="11"><span class="number">11</span><span class="icon" aria-hidden="true">💐</span></button>
+        <button class="door" type="button" data-day="12"><span class="number">12</span><span class="icon" aria-hidden="true">💝</span></button>
+        <button class="door" type="button" data-day="13"><span class="number">13</span><span class="icon" aria-hidden="true">❤️</span></button>
+        <button class="door" type="button" data-day="14"><span class="number">14</span><span class="icon" aria-hidden="true">🧸</span></button>
+        <button class="door" type="button" data-day="15"><span class="number">15</span><span class="icon" aria-hidden="true">🌹</span></button>
+        <button class="door" type="button" data-day="16"><span class="number">16</span><span class="icon" aria-hidden="true">💓</span></button>
+        <button class="door" type="button" data-day="17"><span class="number">17</span><span class="icon" aria-hidden="true">💌</span></button>
+        <button class="door" type="button" data-day="18"><span class="number">18</span><span class="icon" aria-hidden="true">💑</span></button>
+        <button class="door" type="button" data-day="19"><span class="number">19</span><span class="icon" aria-hidden="true">🌸</span></button>
+        <button class="door" type="button" data-day="20"><span class="number">20</span><span class="icon" aria-hidden="true">💖</span></button>
+        <button class="door" type="button" data-day="21"><span class="number">21</span><span class="icon" aria-hidden="true">💋</span></button>
+        <button class="door" type="button" data-day="22"><span class="number">22</span><span class="icon" aria-hidden="true">💞</span></button>
+        <button class="door" type="button" data-day="23"><span class="number">23</span><span class="icon" aria-hidden="true">💐</span></button>
+        <button class="door" type="button" data-day="24"><span class="number">24</span><span class="icon" aria-hidden="true">💝</span></button>
+      </section>
+
+      <p class="hint">♥ Toca una ventana y deja que hable el corazón ♥</p>
+      <footer>HECHO CON AMOR, PARA COMPARTIR AMOR</footer>
+    </div>
+  </main>
+
+  <div class="modal" id="surprise-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <section class="card">
+      <button class="close" type="button" aria-label="Cerrar">×</button>
+      <p class="card-day" id="modal-day"></p>
+      <div class="card-icon" id="modal-icon" aria-hidden="true"></div>
+      <h2 id="modal-title"></h2>
+      <p id="modal-message"></p>
+    </section>
+  </div>
+
+  <script>
+    const surprises = [
+      ["💌", "Una nota de amor", "Escribe una nota con algo que te encanta de esa persona y déjala donde pueda encontrarla."],
+      ["☕", "Cita calentita", "Preparen su bebida favorita y compartan un ratito sin mirar el móvil."],
+      ["🎶", "Nuestra canción", "Elijan una canción que les recuerde a un momento bonito y escúchenla juntos."],
+      ["💋", "Un beso sorpresa", "Regala un beso inesperado a alguien que quieras. Los pequeños gestos dicen mucho."],
+      ["🌹", "Una flor para ti", "Regala una flor —o dibújala— y acompáñala con un cumplido sincero."],
+      ["✨", "Nuestro primer recuerdo", "Recuerden juntos cómo empezó su historia o un momento que siempre les haga sonreír."],
+      ["🕯️", "Cena a la luz de las velas", "Preparen algo rico, enciendan una vela y conviertan una cena sencilla en una cita."],
+      ["🤗", "Abrazo de veinte segundos", "Dense un abrazo largo, sin apuro. A veces eso es todo lo que hace falta."],
+      ["🚶", "Paseo de la mano", "Salgan a caminar juntos y cuéntense algo que todavía no se hayan preguntado."],
+      ["📸", "Foto de nosotros", "Hagan una foto espontánea juntos para guardar este día tal como es."],
+      ["🍪", "Algo dulce para compartir", "Compartan su postre favorito y guarden el último bocado para la otra persona."],
+      ["💬", "Tres cosas que amo de ti", "Dile tres cosas concretas que aprecias de esa persona. ¡Y deja que te las diga también!"],
+      ["💞", "Un cumplido sincero", "Dile algo que admires de esa persona y que quizás no escucha lo suficiente."],
+      ["🧸", "Día de mimos", "Regálense un rato de sofá, manta y cariño. No hace falta planear nada más."],
+      ["🌷", "Cita sorpresa", "Organiza una cita sencilla que le encante: su café favorito, un paseo o una película."],
+      ["💓", "Baile en la sala", "Pongan una canción y bailen juntos, aunque sea descalzos y en pijama."],
+      ["📖", "Una historia compartida", "Cuéntense qué soñaban de pequeños y qué les gustaría vivir juntos algún día."],
+      ["💑", "Tiempo para nosotros", "Dejen a un lado las pantallas y dedíquense un rato para conversar de verdad."],
+      ["🌸", "Un detalle inesperado", "Sorprende a esa persona con su snack favorito o con un pequeño gesto pensado especialmente para ella."],
+      ["💖", "Nuestro lugar especial", "Visiten un lugar importante para ustedes y recuerden por qué significa tanto."],
+      ["💋", "Vale por un beso", "Entrega este vale imaginario y cobra un beso cuando más te apetezca."],
+      ["💝", "Un deseo en pareja", "Cada uno diga un deseo para el próximo año y piensen cómo pueden hacerlo realidad juntos."],
+      ["💐", "Gracias por estar", "Dile gracias por algo pequeño que hace a menudo y que nunca quieres dar por sentado."],
+      ["❤️", "Lo mejor es compartir", "Celebren su historia con un abrazo, una sonrisa y estas palabras: me encanta estar contigo."]
+    ];
+
+    const modal = document.querySelector("#surprise-modal");
+    const closeButton = document.querySelector(".close");
+    let lastDoor = null;
+
+    document.querySelectorAll(".door").forEach((door) => {
+      door.addEventListener("click", () => {
+        const day = Number(door.dataset.day);
+        const [icon, title, message] = surprises[day - 1];
+        lastDoor = door;
+        door.classList.add("opened");
+        document.querySelector("#modal-day").textContent = `Día ${day} de diciembre`;
+        document.querySelector("#modal-icon").textContent = icon;
+        document.querySelector("#modal-title").textContent = title;
+        document.querySelector("#modal-message").textContent = message;
+        modal.hidden = false;
+        closeButton.focus();
+      });
+    });
+
+    function closeModal() {
+      modal.hidden = true;
+      if (lastDoor) lastDoor.focus();
+    }
+
+    closeButton.addEventListener("click", closeModal);
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !modal.hidden) closeModal();
+    });
+  </script>
+</body>
+</html>
