@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#411d30">
+  <meta name="theme-color" content="#211a1f">
   <title>Calendario de Amor para Erika</title>
   <style>
     :root {
@@ -15,6 +15,8 @@
       --red: #c75869;
       --ink: #512e3d;
       --romantic-font: "Segoe Script", "Brush Script MT", "URW Chancery L", cursive;
+      --metal: #c9bec5;
+      --metal-light: #f3e5eb;
     }
 
     * { box-sizing: border-box; }
@@ -112,37 +114,50 @@
       min-height: 106px;
       place-items: center;
       overflow: hidden;
-      border: 1px solid rgba(255, 250, 240, .24);
-      border-radius: 5px 13px 5px 5px;
-      color: var(--cream);
-      background: #a64e68;
-      box-shadow: 0 5px 12px rgba(0, 0, 0, .13), inset 0 0 0 3px rgba(255,255,255,.035);
+      border: 1px solid rgba(201, 190, 197, .78);
+      border-radius: 4px 14px 4px 14px;
+      color: var(--metal-light);
+      background: linear-gradient(145deg, rgba(255,255,255,.08), transparent 42%, rgba(130,72,93,.2)), #211a1f;
+      box-shadow: 0 5px 12px rgba(0, 0, 0, .3), inset 0 0 0 3px rgba(255,255,255,.035);
       cursor: pointer;
       font: inherit;
       transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
     }
 
-    .door:nth-child(4n + 1) { background: #a8435a; }
-    .door:nth-child(4n + 2) { background: #e8a7a5; color: #542a3c; }
-    .door:nth-child(4n + 3) { background: #873e5c; }
-    .door:nth-child(4n) { background: #bd6175; }
+    .door:nth-child(4n + 1) { background-color: #211a1f; }
+    .door:nth-child(4n + 2) { background-color: #33242c; }
+    .door:nth-child(4n + 3) { background-color: #181619; }
+    .door:nth-child(4n) { background-color: #402631; }
 
     .door::before {
       position: absolute;
-      inset: 5px;
-      border: 1px solid rgba(255,255,255,.2);
-      border-radius: 3px 10px 3px 3px;
+      inset: 6px;
+      border: 1px solid rgba(201, 190, 197, .42);
+      border-radius: 2px 10px 2px 10px;
+      box-shadow: inset 0 0 0 2px rgba(255,255,255,.025);
       content: "";
+      pointer-events: none;
+    }
+
+    .door::after {
+      position: absolute;
+      right: 12px;
+      bottom: 8px;
+      color: #e7a9bc;
+      content: "♥";
+      font-size: 12px;
+      text-shadow: 0 0 8px rgba(231, 169, 188, .5);
       pointer-events: none;
     }
 
     .door:hover {
       z-index: 1;
       transform: translateY(-4px) rotate(-1deg);
-      box-shadow: 0 10px 20px rgba(0, 0, 0, .22);
+      border-color: var(--metal-light);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, .38), 0 0 12px rgba(231, 169, 188, .22);
     }
 
-    .door:focus-visible { outline: 3px solid #ffd1d4; outline-offset: 3px; }
+    .door:focus-visible { outline: 3px solid #e7a9bc; outline-offset: 3px; }
 
     .number {
       position: absolute;
@@ -152,12 +167,18 @@
       font-size: 18px;
       font-weight: 700;
       opacity: .9;
+      text-shadow: 0 1px 5px rgba(0, 0, 0, .55);
     }
 
     .icon { font-size: 31px; filter: drop-shadow(0 2px 2px rgba(0,0,0,.12)); }
     .door:nth-child(7n) .icon { font-size: 27px; }
-    .opened { background: #fff0ed !important; color: var(--forest) !important; }
-    .opened::before { border-color: rgba(103,43,66,.18); }
+    .opened {
+      border-color: var(--metal-light);
+      background: linear-gradient(145deg, #fff5f7, #d9c8d0) !important;
+      color: var(--forest) !important;
+      box-shadow: 0 5px 16px rgba(0, 0, 0, .25), inset 0 0 0 3px rgba(255,255,255,.45);
+    }
+    .opened::before { border-color: rgba(103,43,66,.35); }
     .opened .icon { font-size: 28px; }
 
     .hint {
@@ -185,7 +206,7 @@
       display: grid;
       padding: 20px;
       place-items: center;
-      background: rgba(6, 25, 21, .72);
+      background: rgba(12, 9, 12, .78);
       backdrop-filter: blur(5px);
     }
 
@@ -195,12 +216,33 @@
       position: relative;
       width: min(410px, 100%);
       padding: 42px 32px 35px;
-      border: 1px solid rgba(199, 88, 105, .38);
+      border: 1px solid rgba(121, 102, 113, .8);
       border-radius: 7px;
       background: var(--cream);
-      box-shadow: 0 25px 80px rgba(0,0,0,.3);
+      box-shadow: 0 25px 80px rgba(0,0,0,.48), inset 0 0 0 4px rgba(201,190,197,.22);
       text-align: center;
       animation: arrive .25s ease-out;
+    }
+
+    .card::before {
+      position: absolute;
+      inset: 9px;
+      border: 1px solid rgba(121, 102, 113, .42);
+      border-radius: 3px;
+      content: "";
+      pointer-events: none;
+    }
+
+    .card::after {
+      position: absolute;
+      top: 13px;
+      left: 50%;
+      color: #a44c61;
+      content: "✧  ♥  ✧";
+      font-size: 15px;
+      letter-spacing: .16em;
+      transform: translateX(-50%);
+      pointer-events: none;
     }
 
     @keyframes arrive {
@@ -222,7 +264,7 @@
       font: 24px Arial, sans-serif;
     }
 
-    .close:hover { background: rgba(18,59,50,.08); }
+    .close:hover { background: rgba(103,43,66,.08); }
     .card-day { margin: 0; color: #a44c61; font: 700 15px var(--romantic-font); letter-spacing: .08em; }
     .card-icon { margin: 17px 0 8px; font-size: 54px; }
     .surprise-photo { display: block; width: 100%; max-height: 340px; margin: 18px auto; border-radius: 10px; object-fit: contain; }
