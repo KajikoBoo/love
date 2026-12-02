@@ -22,7 +22,9 @@
       margin: 0;
       min-height: 100vh;
       color: var(--ink);
-      background: #47132f;
+      background:
+        linear-gradient(145deg, rgba(12, 8, 11, .2), rgba(12, 8, 11, .28)),
+        url("assets/fondo-amor.png") center / cover no-repeat fixed;
       font-family: var(--romantic-font);
     }
 
@@ -34,121 +36,17 @@
       isolation: isolate;
     }
 
-    .backdrop {
-      position: fixed;
+    .page::before, .page::after {
+      position: absolute;
       z-index: -1;
-      inset: 0;
-      overflow: hidden;
+      color: rgba(255, 205, 211, .16);
+      font-size: clamp(130px, 22vw, 290px);
+      line-height: 1;
       pointer-events: none;
     }
 
-    .backdrop::before, .backdrop::after {
-      position: absolute;
-      content: "";
-    }
-
-    .backdrop::before {
-      inset: -24px;
-      background:
-        linear-gradient(#c54584, #c54584),
-        url("assets/fondo-amor.png") center / cover no-repeat;
-      background-blend-mode: color, normal;
-      transform: translate3d(calc(var(--scene-x, 0px) * -.4), calc(var(--scene-y, 0px) * -.4), 0);
-      transition: transform .55s ease-out;
-    }
-
-    .backdrop::after {
-      inset: 0;
-      background:
-        radial-gradient(ellipse at 50% 40%, rgba(49, 7, 32, .58), rgba(75, 10, 48, .14) 80%),
-        linear-gradient(180deg, rgba(144, 22, 85, .2), rgba(54, 7, 36, .38));
-    }
-
-    .cross {
-      position: absolute;
-      transform: translate3d(
-        calc(var(--scene-x, 0px) * var(--depth)),
-        calc(var(--scene-y, 0px) * var(--depth)), 0);
-      transition: transform .42s ease-out;
-    }
-
-    .cross img {
-      display: block;
-      width: 100%;
-      height: auto;
-      transform: perspective(600px) rotateY(-10deg) rotateZ(var(--angle));
-      filter: drop-shadow(0 16px 12px rgba(52, 4, 30, .7)) drop-shadow(0 0 14px rgba(243, 91, 165, .24));
-    }
-
-    .cross--left {
-      --depth: 1.35;
-      --angle: -23deg;
-      --duration: 9s;
-      --delay: -2s;
-      top: 19%;
-      left: max(-70px, calc((100% - 1450px) / 2));
-      width: clamp(165px, 23vw, 292px);
-    }
-
-    .cross--right {
-      --depth: .85;
-      --angle: 19deg;
-      --duration: 11s;
-      --delay: -5s;
-      top: 7%;
-      right: max(-38px, calc((100% - 1350px) / 2));
-      width: clamp(120px, 18vw, 236px);
-    }
-
-    .cross--far {
-      --depth: .45;
-      --angle: 31deg;
-      --duration: 13s;
-      --delay: -8s;
-      right: max(-18px, calc((100% - 1500px) / 2));
-      bottom: 4%;
-      width: clamp(78px, 12vw, 158px);
-      opacity: .72;
-    }
-
-    @keyframes cross-float {
-      from { transform: perspective(600px) translate3d(-5px, 9px, -12px) rotateX(9deg) rotateY(-24deg) rotateZ(var(--angle)); }
-      to { transform: perspective(600px) translate3d(7px, -15px, 18px) rotateX(-13deg) rotateY(23deg) rotateZ(calc(var(--angle) + 9deg)); }
-    }
-
-    .motion-toggle {
-      position: absolute;
-      z-index: 3;
-      top: 14px;
-      right: clamp(10px, 3vw, 36px);
-      display: grid;
-      width: 44px;
-      height: 44px;
-      place-items: center;
-      border: 1px solid rgba(255, 190, 225, .64);
-      border-radius: 50%;
-      color: var(--cream);
-      background: #581535;
-      cursor: pointer;
-    }
-
-    .motion-toggle[hidden] { display: none; }
-    .motion-toggle:hover { background: #802452; }
-
-    .motion-toggle span {
-      width: 11px;
-      height: 13px;
-      border-inline: 3px solid currentColor;
-    }
-
-    .motion-toggle[aria-pressed="false"] span {
-      width: 0;
-      height: 0;
-      margin-left: 3px;
-      border: 0;
-      border-block: 6px solid transparent;
-      border-left: 10px solid currentColor;
-    }
+    .page::before { content: "♥"; top: 10px; left: -70px; transform: rotate(-17deg); }
+    .page::after { content: "♥"; right: -72px; bottom: -34px; transform: rotate(20deg); }
 
     .wrap { width: min(940px, 100%); margin: 0 auto; }
 
@@ -281,11 +179,6 @@
     }
 
     @media (prefers-reduced-motion: no-preference) {
-      .cross img {
-        animation: cross-float var(--duration) ease-in-out var(--delay) infinite alternate paused;
-      }
-
-      .backdrop[data-motion="running"] .cross img { animation-play-state: running; }
       .door { animation: door-reveal .55s ease-out var(--reveal-delay, 0s) backwards; }
       .door:active { transform: translateY(3px); }
     }
@@ -295,7 +188,7 @@
       to { opacity: 1; translate: 0 0; }
     }
 
-    .door:focus-visible, .motion-toggle:focus-visible { outline: 3px solid #fff0f9; outline-offset: 3px; }
+    .door:focus-visible { outline: 3px solid #fff0f9; outline-offset: 3px; }
     .door:focus-visible { z-index: 2; animation: none; }
 
     .number {
@@ -424,11 +317,7 @@
     .card p:last-child { margin: 0; color: var(--ink); font: 18px/1.6 var(--romantic-font); }
 
     @media (max-width: 650px) {
-      .page { padding: 57px 15px 28px; }
-      .motion-toggle { top: 8px; }
-      .cross--left { top: 17%; left: -42px; width: clamp(110px, 32vw, 167px); }
-      .cross--right { top: 8%; right: -32px; width: clamp(100px, 27vw, 145px); }
-      .cross--far { right: -24px; width: 94px; }
+      .page { padding: 38px 15px 28px; }
       .calendar { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 9px; }
       .door { min-height: 88px; }
       .door::after { right: 8px; bottom: 6px; }
@@ -436,6 +325,8 @@
       .icon { width: 42px; height: 42px; margin-top: 14px; }
       .card { max-height: calc(100vh - 40px); overflow-y: auto; }
       .surprise-photo { max-height: 28vh; }
+      .page::before { top: 70px; left: -100px; }
+      .page::after { right: -110px; }
       footer { margin-top: 27px; }
     }
 
@@ -452,14 +343,6 @@
 </head>
 <body>
   <main class="page">
-    <div class="backdrop" aria-hidden="true">
-      <span class="cross cross--left"><img src="assets/cruz-cromada.webp" width="520" height="693" alt=""></span>
-      <span class="cross cross--right"><img src="assets/cruz-cromada.webp" width="520" height="693" alt=""></span>
-      <span class="cross cross--far"><img src="assets/cruz-cromada.webp" width="520" height="693" alt=""></span>
-    </div>
-    <button class="motion-toggle" type="button" aria-label="Animación del fondo" aria-pressed="true" title="Pausar animación" hidden>
-      <span aria-hidden="true"></span>
-    </button>
     <div class="wrap">
       <header>
         <p class="eyebrow">Un detalle hecho para ti</p>
@@ -594,40 +477,8 @@
     const modal = document.querySelector("#surprise-modal");
     const closeButton = document.querySelector(".close");
     const surprisePhoto = document.querySelector("#modal-photo");
-    const backdrop = document.querySelector(".backdrop");
-    const motionToggle = document.querySelector(".motion-toggle");
-    const motionPreference = window.matchMedia("(prefers-reduced-motion: no-preference)");
     const pointerTilt = window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
     let lastDoor = null;
-
-    function centerBackdrop() {
-      backdrop.style.removeProperty("--scene-x");
-      backdrop.style.removeProperty("--scene-y");
-    }
-
-    function updateBackdropMotion() {
-      const running = motionPreference.matches && motionToggle.getAttribute("aria-pressed") === "true";
-      backdrop.dataset.motion = running ? "running" : "paused";
-      motionToggle.hidden = !motionPreference.matches;
-      if (!running) centerBackdrop();
-    }
-
-    motionToggle.addEventListener("click", () => {
-      const running = motionToggle.getAttribute("aria-pressed") === "true";
-      motionToggle.setAttribute("aria-pressed", String(!running));
-      motionToggle.title = running ? "Reanudar animación" : "Pausar animación";
-      updateBackdropMotion();
-    });
-    motionPreference.addEventListener("change", updateBackdropMotion);
-    updateBackdropMotion();
-
-    window.addEventListener("pointermove", (event) => {
-      if (!pointerTilt.matches || event.pointerType !== "mouse" || backdrop.dataset.motion !== "running") return;
-
-      backdrop.style.setProperty("--scene-x", `${(event.clientX / window.innerWidth - .5) * 32}px`);
-      backdrop.style.setProperty("--scene-y", `${(event.clientY / window.innerHeight - .5) * 25}px`);
-    });
-    document.documentElement.addEventListener("pointerleave", centerBackdrop);
 
     document.querySelectorAll(".door").forEach((door) => {
       door.addEventListener("pointermove", (event) => {
