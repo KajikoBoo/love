@@ -367,78 +367,134 @@
       text-align: center;
     }
 
+    body:has(.modal[open]) { overflow: hidden; }
+
     .modal {
-      position: fixed;
-      z-index: 5;
-      inset: 0;
-      display: grid;
-      padding: 20px;
-      place-items: center;
+      width: min(550px, calc(100% - 28px));
+      max-height: calc(100% - 28px);
+      max-height: calc(100dvh - 28px);
+      padding: 0;
+      overflow: hidden;
+      border: 1px solid #c478a1;
+      border-radius: 18px;
+      color: var(--ink);
+      background: #fff3f9;
+      box-shadow: 0 25px 80px rgba(45, 5, 29, .58);
+      font-family: "Segoe UI", system-ui, sans-serif;
+    }
+
+    .modal[open] {
+      display: flex;
+      flex-direction: column;
+      animation: arrive .25s ease-out;
+    }
+
+    .modal::backdrop {
       background: rgba(45, 8, 32, .82);
       backdrop-filter: blur(5px);
     }
 
-    .modal[hidden] { display: none; }
-
-    .card {
-      position: relative;
-      width: min(410px, 100%);
-      padding: 42px 32px 35px;
-      border: 1px solid #c478a1;
-      border-radius: 7px;
-      background: linear-gradient(145deg, var(--cream), #ffd7eb);
-      box-shadow: 0 25px 80px rgba(45, 5, 29, .58), inset 0 0 0 4px rgba(224, 139, 183, .34);
-      text-align: center;
-      animation: arrive .25s ease-out;
+    .card-bar, .card-nav {
+      display: flex;
+      flex: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px clamp(16px, 5vw, 32px);
+      background: #ffe4f1;
     }
 
-    .card::before {
-      position: absolute;
-      inset: 9px;
-      border: 1px solid rgba(167, 65, 119, .4);
-      border-radius: 3px;
-      content: "";
-      pointer-events: none;
+    .card-bar { border-bottom: 1px solid #efbdd7; }
+    .card-nav { border-top: 1px solid #efbdd7; }
+    .card-day { margin: 0; color: var(--berry); font-size: .875rem; font-weight: 700; }
+
+    .card-body {
+      min-height: 0;
+      overflow: auto;
+      overscroll-behavior: contain;
+      padding: 20px clamp(16px, 5vw, 32px) 24px;
+      background: linear-gradient(145deg, #fff9fc, #ffedf6);
     }
 
-    .card::after {
-      position: absolute;
-      top: 13px;
-      left: 50%;
-      color: #a92865;
-      content: "✧  ♥  ✧";
-      font-size: 15px;
-      letter-spacing: .16em;
-      transform: translateX(-50%);
-      pointer-events: none;
+    .card-heading {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
     }
+
+    .card-icon {
+      flex: 0 0 42px;
+      width: 42px;
+      height: 42px;
+      filter: drop-shadow(0 2px 2px rgba(120, 23, 67, .24));
+    }
+
+    .card-heading h2 {
+      margin: 0;
+      color: var(--berry);
+      font: 700 clamp(1.35rem, 4vw, 1.85rem)/1.2 "Segoe UI", system-ui, sans-serif;
+    }
+
+    .card-heading h2:focus { outline: none; }
+
+    .card-message { font-size: 1rem; line-height: 1.65; }
+    .card-message p, .card-message ol { margin: 0; }
+    .card-message p + p { margin-top: .85em; }
+    .card-message ol { padding-inline-start: 1.5em; }
+    .card-message li + li { margin-top: .5em; }
+
+    .card-note {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-inline-start: 3px solid #bd4782;
+      border-radius: 5px;
+      background: #ffe4f1;
+      line-height: 1.5;
+    }
+
+    .card-note strong { color: var(--berry); }
+    .card-note p { margin: 4px 0 0; }
+    .surprise-photo { display: block; width: 100%; max-height: min(38dvh, 300px); margin: 16px 0 0; border-radius: 10px; object-fit: contain; }
+    .card-note[hidden], .surprise-photo[hidden], .card-link[hidden] { display: none; }
 
     @keyframes arrive {
       from { opacity: 0; transform: translateY(10px) scale(.98); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    .close {
-      position: absolute;
-      top: 10px;
-      right: 12px;
-      width: 36px;
-      height: 36px;
-      border: 0;
-      border-radius: 50%;
+    .card-button, .card-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 7px 12px;
+      border: 1px solid #dba5c2;
+      border-radius: 9px;
       color: var(--berry);
-      background: transparent;
+      background: #fff5fa;
       cursor: pointer;
-      font: 24px Arial, sans-serif;
+      font: 700 .875rem/1.25 "Segoe UI", system-ui, sans-serif;
     }
 
-    .close:hover { background: rgba(120, 23, 67, .1); }
-    .card-day { margin: 0; color: #942b5c; font: 700 15px var(--romantic-font); letter-spacing: .08em; }
-    .card-icon { margin: 17px 0 8px; font-size: 54px; filter: grayscale(1) sepia(1) saturate(3) hue-rotate(282deg); }
-    .surprise-photo { display: block; width: 100%; max-height: 340px; margin: 18px auto; border-radius: 10px; object-fit: contain; }
-    .surprise-photo[hidden] { display: none; }
-    .card h2 { margin: 0 0 12px; color: var(--berry); font-size: 31px; font-weight: 400; }
-    .card p:last-child { margin: 0; color: var(--ink); font: 18px/1.6 var(--romantic-font); }
+    .card-button:not(:disabled):hover { background: #fbd8eb; }
+    .card-button:disabled { color: #8b687d; cursor: default; }
+    .card-button:focus-visible, .card-link:focus-visible { outline: 3px solid #a72b6a; outline-offset: 2px; }
+
+    .card-link {
+      justify-content: space-between;
+      width: 100%;
+      margin-top: 16px;
+      padding: 11px 13px;
+      border-color: var(--berry);
+      color: #fff5fa;
+      background: var(--berry);
+      text-decoration: none;
+    }
+
+    .card-link:hover { background: #591032; }
+    .card-link small { display: block; margin-top: 3px; color: #ffd5eb; font-size: .75rem; font-weight: 400; }
 
     @media (max-width: 650px) {
       .page { padding: 57px 15px 28px; }
@@ -451,8 +507,6 @@
       .door::after { right: 8px; bottom: 6px; }
       .number { top: 9px; left: 9px; font-size: 14px; line-height: 1.2; }
       .icon { width: 42px; height: 42px; margin-top: 14px; }
-      .card { max-height: calc(100vh - 40px); overflow-y: auto; }
-      .surprise-photo { max-height: 28vh; }
       footer { margin-top: 27px; }
     }
 
@@ -570,53 +624,293 @@
     </div>
   </main>
 
-  <div class="modal" id="surprise-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
-    <section class="card">
-      <button class="close" type="button" aria-label="Cerrar">×</button>
+  <dialog class="modal" id="surprise-modal" aria-labelledby="modal-day modal-title">
+    <div class="card-bar">
       <p class="card-day" id="modal-day"></p>
-      <div class="card-icon" id="modal-icon" aria-hidden="true"></div>
+      <button class="card-button close" type="button"><span aria-hidden="true">×</span> Cerrar</button>
+    </div>
+    <div class="card-body">
+      <div class="card-heading">
+        <svg class="card-icon" viewBox="0 0 100 100" aria-hidden="true"><use id="modal-figure"/></svg>
+        <h2 id="modal-title" tabindex="-1" autofocus></h2>
+      </div>
+      <div class="card-message" id="modal-message"></div>
+      <a class="card-link" id="modal-link" target="_blank" rel="noopener noreferrer" hidden>
+        <span><span id="modal-link-label"></span><small id="modal-link-platform"></small></span>
+        <span aria-hidden="true">↗</span>
+      </a>
+      <aside class="card-note" id="modal-note" hidden>
+        <strong id="modal-note-label"></strong>
+        <p id="modal-note-text"></p>
+      </aside>
       <img class="surprise-photo" id="modal-photo" src="assets/erika.png" alt="Una foto especial de Erika" hidden>
-      <h2 id="modal-title"></h2>
-      <p id="modal-message"></p>
-    </section>
-  </div>
+    </div>
+    <nav class="card-nav" aria-label="Cambiar de día">
+      <button class="card-button" id="previous-day" type="button"><span aria-hidden="true">←</span> Anterior</button>
+      <button class="card-button" id="next-day" type="button">Siguiente <span aria-hidden="true">→</span></button>
+    </nav>
+  </dialog>
 
   <script>
     const surprises = [
-      ["💌", "Una nota de amor", "Escribe una nota con algo que te encanta de esa persona y déjala donde pueda encontrarla."],
-      ["☕", "Cita calentita", "Preparen su bebida favorita y compartan un ratito sin mirar el móvil."],
-      ["🎶", "Nuestra canción", "Elijan una canción que les recuerde a un momento bonito y escúchenla juntos."],
-      ["💋", "Un beso sorpresa", "Regala un beso inesperado a alguien que quieras. Los pequeños gestos dicen mucho."],
-      ["🌹", "Una flor para ti", "Regala una flor —o dibújala— y acompáñala con un cumplido sincero."],
-      ["✨", "Nuestro primer recuerdo", "Recuerden juntos cómo empezó su historia o un momento que siempre les haga sonreír."],
-      ["🕯️", "Cena a la luz de las velas", "Preparen algo rico, enciendan una vela y conviertan una cena sencilla en una cita."],
-      ["🤗", "Abrazo de veinte segundos", "Dense un abrazo largo, sin apuro. A veces eso es todo lo que hace falta."],
-      ["🚶", "Paseo de la mano", "Salgan a caminar juntos y cuéntense algo que todavía no se hayan preguntado."],
-      ["📸", "Foto de nosotros", "Hagan una foto espontánea juntos para guardar este día tal como es."],
-      ["🍪", "Algo dulce para compartir", "Compartan su postre favorito y guarden el último bocado para la otra persona."],
-      ["💬", "Tres cosas que amo de ti", "Dile tres cosas concretas que aprecias de esa persona. ¡Y deja que te las diga también!"],
-      ["💞", "Un cumplido sincero", "Dile algo que admires de esa persona y que quizás no escucha lo suficiente."],
-      ["🧸", "Día de mimos", "Regálense un rato de sofá, manta y cariño. No hace falta planear nada más."],
-      ["🌷", "Cita sorpresa", "Organiza una cita sencilla que le encante: su café favorito, un paseo o una película."],
-      ["💓", "Baile en la sala", "Pongan una canción y bailen juntos, aunque sea descalzos y en pijama."],
-      ["📖", "Una historia compartida", "Cuéntense qué soñaban de pequeños y qué les gustaría vivir juntos algún día."],
-      ["💑", "Tiempo para nosotros", "Dejen a un lado las pantallas y dedíquense un rato para conversar de verdad."],
-      ["🌸", "Un detalle inesperado", "Sorprende a esa persona con su snack favorito o con un pequeño gesto pensado especialmente para ella."],
-      ["💖", "Nuestro lugar especial", "Visiten un lugar importante para ustedes y recuerden por qué significa tanto."],
-      ["💋", "Vale por un beso", "Entrega este vale imaginario y cobra un beso cuando más te apetezca."],
-      ["💝", "Un deseo en pareja", "Cada uno diga un deseo para el próximo año y piensen cómo pueden hacerlo realidad juntos."],
-      ["💐", "Gracias por estar", "Dile gracias por algo pequeño que hace a menudo y que nunca quieres dar por sentado."],
-      ["❤️", "Te amo muchísimo, Erika", "Esta sorpresa es para ti: Te amo muchísimo, Erika."]
+      {
+        title: "Bienvenida a tu calendario de amor",
+        paragraphs: [
+          "Mi Erika preciosa, hice este calendario para ti con muchísimo amor. Le dediqué mi tiempo para que tuvieras un regalito hecho por mí y una sorpresa distinta cada día.",
+          "Espero que lo disfrutes, mi amor. Quiero que siempre sepas lo muchísimo que te amo. ♡"
+        ]
+      },
+      {
+        title: "Te dedico «MY EYES»",
+        paragraphs: [
+          "Eres el amor de mi vida, mi Erika preciosa. Te dedico «MY EYES» de Travis Scott porque me hace pensar en todo lo que quiero contigo y en lo mucho que influyes en mi vida.",
+          "Me das el impulso para hacer mis proyectos, mi niña hermosa. Te amo muchísimo. ♡"
+        ],
+        link: {
+          label: "Escuchar MY EYES · Travis Scott",
+          platform: "YouTube",
+          url: "https://youtu.be/YQQJ9r3A_qs?si=InV6DktsaxmG-kAg"
+        },
+        note: [
+          "Una nota sobre el calendario",
+          "Me tomó varios días hacerlo. Programarlo fue toda una aventura, pero quería regalarte algo bonito hecho por mí, Erika. ♡"
+        ]
+      },
+      {
+        title: "Como Mitsuri e Iguro",
+        paragraphs: [
+          "Mi Erika preciosa, siento que somos como Mitsuri e Iguro. Lo que más me conmueve de ellos es que se acompañaron hasta el final.",
+          "Así quiero estar contigo, en las buenas y en las malas, incluso en esos días que se hacen pesados. Quiero todo contigo, mi niña preciosa. Te amo muchísimoooo. ♡"
+        ]
+      },
+      {
+        title: "Te pienso hasta en el trabajo",
+        paragraphs: [
+          "Mi Erika hermosa, vengo a recordarte que me derrito de amor por ti. No sales de mi mente ni cuando estoy en el trabajo. ¡Ojalá pudiera elegir soñar contigo también!",
+          "Quiero estar contigo para siempre, mi amor. Te amooooo."
+        ]
+      },
+      {
+        title: "Cada día te amo más",
+        paragraphs: [
+          "Mi Erika hermosa, eres el amor de mi vida. Te escribo esto con los ojos llorosos porque a veces me gana lo grande que es el cariño que siento por ti.",
+          "Cada día crece un poquito más. Cuando pienso en ti se me olvida el resto y solo quiero decirte cuánto te amo. ♡"
+        ]
+      },
+      {
+        title: "Un regalo te espera en Lima",
+        paragraphs: [
+          "Mi niña hermosa, cuando vengas a Lima, reclama tu regalo. Ya está aquí esperándote. ♡"
+        ],
+        note: [
+          "Pista",
+          "Es rosado. :)"
+        ]
+      },
+      {
+        title: "Vale por un día a tu gusto",
+        paragraphs: [
+          "Este vale lo puedes reclamar cuando quieras. Tú eliges qué hacemos juntos durante un día entero. ♡"
+        ]
+      },
+      {
+        title: "Volvamos a ver Naruto",
+        paragraphs: [
+          "Amor, hay que ver anime juntos. Quiero volver a ver Naruto contigo, aunque ya lo hayamos visto. Es mi anime favorito y me encantaría compartirlo otra vez con la persona que más amo.",
+          "Te amo muchísimo, mi Erika preciosa. ♡"
+        ]
+      },
+      {
+        title: "Te dedico «Déjà Vu»",
+        paragraphs: [
+          "Aquí te dedico «Déjà Vu» de Roa y Hades66. Como sabes, Hades66 es mi artista favorito, ¿cómo no iba a dedicarte un tema suyo?",
+          "Todo lo que me gusta te lo quiero compartir, mi reina preciosa. Te amo demasiado. ♡"
+        ],
+        link: {
+          label: "Escuchar Déjà Vu · Roa y Hades66",
+          platform: "YouTube",
+          url: "https://youtu.be/64s6JvOUa9g?si=5FMUaaDgWl2EsoqI"
+        }
+      },
+      {
+        title: "Nuestra playlist",
+        paragraphs: [
+          "Mi amor, esta vez añadí más canciones a nuestra playlist. Escúchalas cuando puedas. Cada vez que suenan algunas, me hacen pensar en ti y en lo nuestro.",
+          "Aunque ahora estemos a distancia, me hace muchísima ilusión tenerte cerquita cuando nos veamos. Te amooo, mi niña preciosa. ♡"
+        ],
+        link: {
+          label: "Abrir nuestra playlist",
+          platform: "Spotify",
+          url: "https://open.spotify.com/playlist/2CybaZsuD0EdUjb4fcVJls?si=e9bc16eeaa11438e"
+        }
+      },
+      {
+        title: "Tres cosas que amo de ti",
+        list: [
+          "Tu forma de ser y tu forma de amar.",
+          "Tu personalidad y ese estilo tuyo que combina tan bien con el mío.",
+          "Tu carita hermosa, que me da ganas de llenarte de besos. Te amoooo. ♡"
+        ]
+      },
+      {
+        title: "Outfits a juego",
+        paragraphs: [
+          "Mi amor, cuando vengas tenemos que armar outfits a juego. Te presto mi ropa y todo para que salgamos vestidos igual.",
+          "Ya quiero que vengas. Te amo mutoooo, mi niña preciosa. ♡"
+        ]
+      },
+      {
+        title: "Escoge una canción y bailemos",
+        paragraphs: [
+          "Escoge una canción para que bailemos juntos y grabemos el baile cuando vengas.",
+          "Eso sí, que no sea cringe, pe, que me quita lo gánster, ajskdla. Te amooo. ♡"
+        ]
+      },
+      {
+        title: "Mi arte es para ti",
+        paragraphs: [
+          "Te dedico todo mi arte, mi amor. Pronto vas a ver más proyectos que estoy haciendo. Este calendario es solo el comienzo. :b",
+          "Te amo muchísimo, mi Erika preciosa. ♡"
+        ]
+      },
+      {
+        title: "Un recordatorio para ti",
+        paragraphs: [
+          "Mi corazón, mi alma y todas mis tonterías son para ti, nomás. Era un recordatorio, ajsdkaj. Te amoooo. ♡"
+        ]
+      },
+      {
+        title: "Te amo con todo mi ser",
+        paragraphs: [
+          "En serio, no me canso de decirte lo muchísimo que te amo. Eres mi todo, mi Erika preciosa. Te amo con todo mi ser. ♡"
+        ]
+      },
+      {
+        title: "Me enamoro más de ti",
+        paragraphs: [
+          "Mi Erika preciosa, mi amor por ti crece cada minuto. Hasta mientras escribo esto siento que me enamoro un poquito más de ti. En serio, me tienes loco.",
+          "Quiero hacerte tantos detalles que a veces me falta tiempo para todo lo que tengo en mente. Te amo muchísimo, mi niña hermosa. ♡"
+        ]
+      },
+      {
+        title: "Un detalle para ti en cada diseño",
+        paragraphs: [
+          "Mi amor, como estudio diseño gráfico, puedo hacer mis diseños a mi manera. En cada proyecto quiero dejar algún detallito dedicado a ti.",
+          "Te amo muchísimo, mi amor. ♡"
+        ]
+      },
+      {
+        title: "Lléname de besos",
+        paragraphs: [
+          "Mi amor, cuando vengas, lléname la cara de besotes. Quiero que me dejes la cara llena de marquitas de tus besos. Te amoooo, mi niña preciosa. ♡"
+        ]
+      },
+      {
+        title: "Una foto en la playa",
+        paragraphs: [
+          "Mi amor, hay que ir a la playa y tomarnos una foto juntos dándonos un beso. Ay, Erika, tengo tantas ideas que ya no me caben en la cabeza.",
+          "Me hace ilusión hacerlas realidad contigo. Te amo muchísimo. ♡"
+        ]
+      },
+      {
+        title: "La luz de mis días",
+        paragraphs: [
+          "Mi Erika, te pienso a cada rato. Eres la luz que alegra mis días, y hasta en los días malos me siguen dando ganas de hablar contigo.",
+          "Eres todo para mí, mi niña preciosa. ♡"
+        ]
+      },
+      {
+        title: "Como Obito y Rin",
+        paragraphs: [
+          "Mi Erika, cuando pienso en Obito y Rin, me acuerdo de lo importante que eres para mí. Te amo muchísimo y quiero que lo nuestro dure para siempre. ♡"
+        ]
+      },
+      {
+        title: "A veces «te amo» se queda corto",
+        paragraphs: [
+          "Mi Erika, eres la luz en mi oscuridad. En serio, nunca me voy a cansar de decirte lo muchísimo que te amo.",
+          "A veces siento que decir «te amo» se queda corto para todo lo que siento por ti. Y aun así, te lo digo otra vez, mi amor. Te amo muchísimo. ♡"
+        ]
+      },
+      {
+        title: "Con todo mi corazón, Erika",
+        paragraphs: [
+          "Eres el amor de mi vida, Erika. Espero poder hacerte feliz y que hayas disfrutado este detalle que hice para ti.",
+          "Tengo muchas ganas de verte en persona y seguir amándote con todo mi corazón, mi niña preciosa. ♡"
+        ]
+      }
     ];
 
     const modal = document.querySelector("#surprise-modal");
     const closeButton = document.querySelector(".close");
+    const modalBody = modal.querySelector(".card-body");
+    const modalDay = document.querySelector("#modal-day");
+    const modalTitle = document.querySelector("#modal-title");
+    const modalFigure = document.querySelector("#modal-figure");
+    const modalMessage = document.querySelector("#modal-message");
+    const modalLink = document.querySelector("#modal-link");
+    const modalLinkLabel = document.querySelector("#modal-link-label");
+    const modalLinkPlatform = document.querySelector("#modal-link-platform");
+    const modalNote = document.querySelector("#modal-note");
+    const modalNoteLabel = document.querySelector("#modal-note-label");
+    const modalNoteText = document.querySelector("#modal-note-text");
     const surprisePhoto = document.querySelector("#modal-photo");
+    const previousDay = document.querySelector("#previous-day");
+    const nextDay = document.querySelector("#next-day");
+    const doors = [...document.querySelectorAll(".door")];
     const backdrop = document.querySelector(".backdrop");
     const motionToggle = document.querySelector(".motion-toggle");
     const motionPreference = window.matchMedia("(prefers-reduced-motion: no-preference)");
     const pointerTilt = window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
-    let lastDoor = null;
+    let currentDay = 0;
+
+    function showDay(day) {
+      const surprise = surprises[day - 1];
+      const door = doors[day - 1];
+      currentDay = day;
+      door.classList.add("opened");
+      modalDay.textContent = `Día ${day} de diciembre`;
+      modalTitle.textContent = surprise.title;
+      modalFigure.setAttribute("href", door.querySelector("use").getAttribute("href"));
+      modalMessage.replaceChildren();
+
+      if (surprise.list) {
+        const list = document.createElement("ol");
+        for (const text of surprise.list) {
+          const item = document.createElement("li");
+          item.textContent = text;
+          list.append(item);
+        }
+        modalMessage.append(list);
+      } else {
+        for (const text of surprise.paragraphs) {
+          const paragraph = document.createElement("p");
+          paragraph.textContent = text;
+          modalMessage.append(paragraph);
+        }
+      }
+
+      modalLink.hidden = !surprise.link;
+      if (surprise.link) {
+        modalLink.href = surprise.link.url;
+        modalLinkLabel.textContent = surprise.link.label;
+        modalLinkPlatform.textContent = `${surprise.link.platform} · Se abre en otra pestaña`;
+      } else {
+        modalLink.removeAttribute("href");
+      }
+
+      modalNote.hidden = !surprise.note;
+      if (surprise.note) {
+        [modalNoteLabel.textContent, modalNoteText.textContent] = surprise.note;
+      }
+
+      surprisePhoto.hidden = day !== 24;
+      previousDay.disabled = day === 1;
+      nextDay.disabled = day === surprises.length;
+      if (!modal.open) modal.showModal();
+      modalTitle.focus({ preventScroll: true });
+      modalBody.scrollTop = 0;
+    }
 
     function centerBackdrop() {
       backdrop.style.removeProperty("--scene-x");
@@ -647,7 +941,7 @@
     });
     document.documentElement.addEventListener("pointerleave", centerBackdrop);
 
-    document.querySelectorAll(".door").forEach((door) => {
+    doors.forEach((door) => {
       door.addEventListener("pointermove", (event) => {
         if (!pointerTilt.matches || event.pointerType !== "mouse") return;
 
@@ -666,32 +960,19 @@
         }
       });
 
-      door.addEventListener("click", () => {
-        const day = Number(door.dataset.day);
-        const [icon, title, message] = surprises[day - 1];
-        lastDoor = door;
-        door.classList.add("opened");
-        document.querySelector("#modal-day").textContent = `Día ${day} de diciembre`;
-        document.querySelector("#modal-icon").textContent = icon;
-        document.querySelector("#modal-title").textContent = title;
-        document.querySelector("#modal-message").textContent = message;
-        surprisePhoto.hidden = day !== 24;
-        modal.hidden = false;
-        closeButton.focus();
-      });
+      door.setAttribute("aria-label", `Abrir día ${door.dataset.day}`);
+      door.setAttribute("aria-haspopup", "dialog");
+      door.addEventListener("click", () => showDay(Number(door.dataset.day)));
     });
 
-    function closeModal() {
-      modal.hidden = true;
-      if (lastDoor) lastDoor.focus();
-    }
-
-    closeButton.addEventListener("click", closeModal);
+    previousDay.addEventListener("click", () => showDay(currentDay - 1));
+    nextDay.addEventListener("click", () => showDay(currentDay + 1));
+    closeButton.addEventListener("click", () => modal.close());
+    modal.addEventListener("close", () => {
+      if (!modal.open) doors[currentDay - 1].focus();
+    });
     modal.addEventListener("click", (event) => {
-      if (event.target === modal) closeModal();
-    });
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && !modal.hidden) closeModal();
+      if (event.target === modal) modal.close();
     });
   </script>
 </body>
