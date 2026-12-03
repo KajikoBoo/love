@@ -46,6 +46,8 @@
       isolation: isolate;
     }
 
+    .page[data-motion="running"] { --ambient-motion: running; }
+
     .backdrop {
       position: fixed;
       z-index: -1;
@@ -225,7 +227,11 @@
     @supports (background-clip: text) or (-webkit-background-clip: text) {
       .chrome-title {
         color: transparent;
-        background: var(--rose-chrome);
+        background-image:
+          linear-gradient(108deg, transparent 40%, #ffcce874 46%, #fff8fc 50%, #ffcce86b 54%, transparent 60%),
+          var(--rose-chrome);
+        background-position: 100% 50%, center;
+        background-size: 300% 100%, 100% 100%;
         -webkit-background-clip: text;
         background-clip: text;
         -webkit-text-stroke: .65px #af3368;
@@ -263,32 +269,35 @@
     .calendar {
       display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 16px 12px;
+      gap: 21px 14px;
     }
 
     .door {
       --chrome-hue: 330;
       --reflection-hue: 343;
-      --rim: linear-gradient(145deg, #fff3f9, hsl(var(--chrome-hue) 78% 65%) 29%,
-        hsl(var(--reflection-hue) 69% 45%) 52%, #ffeff9 77%, hsl(var(--chrome-hue) 65% 54%));
+      --rim: linear-gradient(155deg, #fff4fa 3%, #ffd3e9 13%, hsl(var(--chrome-hue) 76% 60%) 24%,
+        #ffc9e3 32%, #7b194b 48%, #f187b7 58%, #ffedf8 71%, hsl(var(--reflection-hue) 73% 50%) 86%, #781846);
+      --face: linear-gradient(152deg, hsl(var(--chrome-hue) 63% 38%), hsl(var(--chrome-hue) 72% 53%) 19%,
+        hsl(var(--reflection-hue) 67% 24%) 43%, #260e20 57%, hsl(var(--chrome-hue) 68% 34%) 83%, #391127);
+      --face-light: rgba(255, 205, 233, .34);
+      --corner-cross: 22px;
+      --small-cross: 13px;
       position: relative;
       display: grid;
-      min-height: 106px;
+      min-height: 110px;
       place-items: center;
-      border: 1px solid transparent;
-      border-radius: 4px 14px 4px 14px;
+      border: 4px solid transparent;
+      border-radius: 12px 19px 12px 19px;
       color: #fff7fc;
       background:
         radial-gradient(ellipse at var(--shine-x, 28%) var(--shine-y, 14%),
-          rgba(255, 247, 252, .42), transparent 57%) padding-box,
-        linear-gradient(150deg, hsl(var(--chrome-hue) 62% 23%), hsl(var(--chrome-hue) 70% 51%) 29%,
-          hsl(var(--reflection-hue) 55% 34%) 47%, hsl(var(--chrome-hue) 55% 16%) 54%,
-          hsl(var(--reflection-hue) 67% 41%) 82%, hsl(var(--chrome-hue) 63% 30%)) padding-box,
+          var(--face-light), transparent 60%) padding-box,
+        repeating-linear-gradient(125deg, rgba(255, 206, 232, .045) 0 1px, transparent 1px 5px) padding-box,
+        var(--face) padding-box,
         var(--rim) border-box;
       box-shadow:
-        inset 0 2px 2px rgba(255, 245, 253, .56), inset 0 -3px 6px rgba(23, 5, 22, .58),
-        0 2px 0 hsl(var(--chrome-hue) 60% 34%), 0 5px 0 hsl(var(--chrome-hue) 48% 17%),
-        0 9px 13px rgba(12, 5, 12, .64);
+        inset 0 1px 1px #ffd4e8, inset 0 -3px 7px rgba(28, 5, 21, .8),
+        0 0 0 1px #ffcbe6, 0 3px 0 #c34681, 0 7px 0 #641442, 0 13px 16px rgba(12, 5, 12, .68);
       cursor: pointer;
       font: inherit;
       transform-style: preserve-3d;
@@ -301,54 +310,79 @@
 
     .door::before {
       position: absolute;
-      inset: 6px;
-      border: 1px solid rgba(255, 240, 250, .38);
-      border-radius: 2px 10px 2px 10px;
-      background: linear-gradient(120deg, transparent 40%, rgba(255, 217, 239, .44) 50%, transparent 60%)
-        right center / 250% 100%;
-      box-shadow: inset 0 1px 3px rgba(29, 7, 26, .45), 0 1px 0 rgba(255, 240, 250, .2);
+      inset: 4px;
+      border: 1px solid rgba(255, 213, 235, .47);
+      border-radius: 6px 11px 6px 11px;
+      background: linear-gradient(112deg, transparent 40%, rgba(255, 223, 241, .53) 50%, transparent 60%)
+        right center / 300% 100%;
+      box-shadow: 0 0 0 1px rgba(50, 7, 32, .48), inset 0 0 7px rgba(33, 4, 24, .36);
       content: "";
       pointer-events: none;
     }
 
     .door::after {
       position: absolute;
-      right: 12px;
-      bottom: 8px;
-      color: #e7a9bc;
-      content: "♥";
-      font-size: 12px;
-      text-shadow: 0 0 8px rgba(231, 169, 188, .5);
+      inset: 0;
+      background:
+        url("assets/cruz-cromada.webp") right 4px top 3px / var(--corner-cross) auto no-repeat,
+        url("assets/cruz-cromada.webp") left 4px bottom 4px / var(--small-cross) auto no-repeat;
+      filter: drop-shadow(0 1px 2px #360925);
+      content: "";
       pointer-events: none;
     }
 
     @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
       .door:hover {
         z-index: 1;
-        transform: perspective(500px) translateY(-4px)
-          rotateX(var(--tilt-x, 5deg)) rotateY(var(--tilt-y, -5deg));
+        transform: perspective(550px) translateY(-6px)
+          rotateX(var(--tilt-x, 7deg)) rotateY(var(--tilt-y, -7deg));
         box-shadow:
-          inset 0 2px 2px rgba(255, 245, 253, .65), inset 0 -3px 6px rgba(23, 5, 22, .5),
-          0 2px 0 hsl(var(--chrome-hue) 62% 40%), 0 6px 0 hsl(var(--chrome-hue) 50% 23%),
-          0 13px 18px rgba(12, 5, 12, .65), 0 0 14px hsl(var(--reflection-hue) 90% 72% / .28);
+          inset 0 1px 2px #fff0f7, inset 0 -3px 7px rgba(28, 5, 21, .7),
+          0 0 0 1px #ffe1f0, 0 3px 0 #e281b2, 0 8px 0 #792351,
+          0 16px 20px rgba(12, 5, 12, .7), 0 0 15px rgba(255, 139, 201, .43);
       }
 
-      .door:hover .icon { transform: translateZ(14px); }
+      .door:hover .icon { transform: translateZ(20px) scale(1.05); }
+      .door:hover::after { transform: translateZ(5px); }
       .door::before { transition: background-position .65s ease-out; }
       .door:hover::before { background-position: left center; }
     }
 
     @media (prefers-reduced-motion: no-preference) {
-      .backdrop-pan::before { animation: backdrop-drift 9s ease-in-out infinite alternate paused; }
+      .backdrop-pan::before { animation: backdrop-drift 9s ease-in-out infinite alternate var(--ambient-motion, paused); }
 
       .cross img {
-        animation: cross-float var(--duration) ease-in-out var(--delay) infinite alternate paused;
+        animation: cross-float var(--duration) ease-in-out var(--delay) infinite alternate var(--ambient-motion, paused);
       }
 
-      .backdrop[data-motion="running"] .backdrop-pan::before,
-      .backdrop[data-motion="running"] .cross img { animation-play-state: running; }
+      .title-line { animation: title-float 4.8s ease-in-out infinite var(--ambient-motion, paused); }
+      .title-line.for-erika { animation-delay: -.7s; }
+      .letter-spark { animation: letter-twinkle 3.8s ease-in-out infinite var(--ambient-motion, paused); }
+      .letter-spark:last-of-type { animation-delay: -1.35s; }
+      .for-erika .letter-spark { animation-delay: -2.4s; }
+
+      @supports (background-clip: text) or (-webkit-background-clip: text) {
+        .chrome-title { animation: title-reflection 5.6s ease-in-out infinite var(--ambient-motion, paused); }
+        .for-erika .chrome-title { animation-delay: -.9s; }
+      }
+
       .door { animation: door-reveal .55s ease-out var(--reveal-delay, 0s) backwards; }
-      .door:active { transform: translateY(3px); }
+      .door:active { transform: perspective(550px) translateY(3px) rotateX(-6deg) scale(.98); }
+    }
+
+    @keyframes title-float {
+      0%, 100% { translate: 0 0; }
+      50% { translate: 0 -.055em; }
+    }
+
+    @keyframes title-reflection {
+      0%, 14% { background-position: 100% 50%, center; }
+      66%, 100% { background-position: 0% 50%, center; }
+    }
+
+    @keyframes letter-twinkle {
+      0%, 100% { opacity: .52; scale: .8; }
+      45% { opacity: 1; scale: 1.18; }
     }
 
     @keyframes door-reveal {
@@ -361,8 +395,8 @@
 
     .number {
       position: absolute;
-      top: 12px;
-      left: 14px;
+      top: 7px;
+      left: 9px;
       font-family: var(--gothic-font);
       font-size: 22px;
       line-height: 1;
@@ -382,15 +416,12 @@
     .figure-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 
     .door.opened {
+      --face: linear-gradient(152deg, #fff0f7, hsl(var(--chrome-hue) 75% 76%) 25%,
+        hsl(var(--reflection-hue) 66% 68%) 49%, #ffe3f0 72%, hsl(var(--chrome-hue) 66% 73%));
+      --face-light: rgba(255, 245, 251, .68);
       color: var(--berry-deep);
-      background:
-        radial-gradient(ellipse at var(--shine-x, 28%) var(--shine-y, 14%), #fff9fd, transparent 58%) padding-box,
-        linear-gradient(150deg, hsl(var(--chrome-hue) 76% 88%), hsl(var(--reflection-hue) 70% 76%) 46%,
-          hsl(var(--chrome-hue) 75% 72%) 55%, hsl(var(--reflection-hue) 68% 88%)) padding-box,
-        var(--rim) border-box;
     }
     .opened::before { border-color: rgba(120, 23, 67, .38); }
-    .opened::after { color: var(--berry); }
     .opened .number { text-shadow: 0 1px 2px rgba(255, 248, 252, .8); }
 
     .hint {
@@ -602,10 +633,10 @@
       .cross--left { top: 17%; left: -42px; width: clamp(110px, 32vw, 167px); }
       .cross--right { top: 8%; right: -32px; width: clamp(100px, 27vw, 145px); }
       .cross--far { right: -24px; width: 94px; }
-      .calendar { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 9px; }
-      .door { min-height: 88px; }
-      .door::after { right: 8px; bottom: 6px; }
-      .number { top: 9px; left: 9px; font-size: 18px; }
+      .calendar { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 9px; }
+      .door { --corner-cross: 16px; --small-cross: 10px; min-height: 88px; border-width: 3px; border-radius: 9px 14px 9px 14px; }
+      .door::before { inset: 3px; border-radius: 4px 8px 4px 8px; }
+      .number { top: 6px; left: 7px; font-size: 18px; }
       .icon { width: 42px; height: 42px; margin-top: 14px; }
       footer { margin-top: 27px; }
     }
@@ -644,7 +675,7 @@
       <span class="cross cross--right"><img src="assets/cruz-cromada.webp" width="520" height="693" alt=""></span>
       <span class="cross cross--far"><img src="assets/cruz-cromada.webp" width="520" height="693" alt=""></span>
     </div>
-    <button class="motion-toggle" type="button" aria-label="Animación del fondo" aria-pressed="true" title="Pausar animación" hidden>
+    <button class="motion-toggle" type="button" aria-label="Animaciones del calendario" aria-pressed="true" title="Pausar animaciones" hidden>
       <span aria-hidden="true"></span>
     </button>
     <div class="wrap">
@@ -1039,6 +1070,7 @@
     const previousDay = document.querySelector("#previous-day");
     const nextDay = document.querySelector("#next-day");
     const doors = [...document.querySelectorAll(".door")];
+    const page = document.querySelector(".page");
     const backdrop = document.querySelector(".backdrop");
     const motionToggle = document.querySelector(".motion-toggle");
     const motionPreference = window.matchMedia("(prefers-reduced-motion: no-preference)");
@@ -1112,6 +1144,13 @@
       if (!modal.open) modal.showModal();
       modalTitle.focus({ preventScroll: true });
       modalBody.scrollTop = 0;
+
+      if (page.dataset.motion === "running") {
+        modalTitle.animate([
+          { opacity: .62, translate: "0 4px" },
+          { opacity: 1, translate: "0 0" }
+        ], { duration: 300, easing: "ease-out" });
+      }
     }
 
     function centerBackdrop() {
@@ -1119,9 +1158,9 @@
       backdrop.style.removeProperty("--scene-y");
     }
 
-    function updateBackdropMotion() {
+    function updateMotion() {
       const running = motionPreference.matches && motionToggle.getAttribute("aria-pressed") === "true";
-      backdrop.dataset.motion = running ? "running" : "paused";
+      page.dataset.motion = running ? "running" : "paused";
       motionToggle.hidden = !motionPreference.matches;
       if (!running) centerBackdrop();
     }
@@ -1129,14 +1168,14 @@
     motionToggle.addEventListener("click", () => {
       const running = motionToggle.getAttribute("aria-pressed") === "true";
       motionToggle.setAttribute("aria-pressed", String(!running));
-      motionToggle.title = running ? "Reanudar animación" : "Pausar animación";
-      updateBackdropMotion();
+      motionToggle.title = running ? "Reanudar animaciones" : "Pausar animaciones";
+      updateMotion();
     });
-    motionPreference.addEventListener("change", updateBackdropMotion);
-    updateBackdropMotion();
+    motionPreference.addEventListener("change", updateMotion);
+    updateMotion();
 
     window.addEventListener("pointermove", (event) => {
-      if (!pointerTilt.matches || event.pointerType !== "mouse" || backdrop.dataset.motion !== "running") return;
+      if (!pointerTilt.matches || event.pointerType !== "mouse" || page.dataset.motion !== "running") return;
 
       backdrop.style.setProperty("--scene-x", `${(event.clientX / window.innerWidth - .5) * 32}px`);
       backdrop.style.setProperty("--scene-y", `${(event.clientY / window.innerHeight - .5) * 25}px`);
@@ -1150,8 +1189,8 @@
         const { left, top, width, height } = door.getBoundingClientRect();
         const x = (event.clientX - left) / width;
         const y = (event.clientY - top) / height;
-        door.style.setProperty("--tilt-x", `${(0.5 - y) * 16}deg`);
-        door.style.setProperty("--tilt-y", `${(x - 0.5) * 20}deg`);
+        door.style.setProperty("--tilt-x", `${(0.5 - y) * 22}deg`);
+        door.style.setProperty("--tilt-y", `${(x - 0.5) * 28}deg`);
         door.style.setProperty("--shine-x", `${x * 100}%`);
         door.style.setProperty("--shine-y", `${y * 100}%`);
       });
