@@ -39,12 +39,14 @@
     }
 
     .invitation {
+      position: relative;
       display: grid;
       min-height: 100vh;
       min-height: 100svh;
       place-items: center;
       padding: 30px 18px;
       overflow: hidden;
+      isolation: isolate;
       background:
         radial-gradient(ellipse at 50% 42%, rgba(151, 30, 91, .48), transparent 60%),
         linear-gradient(rgba(26, 5, 19, .72), rgba(42, 6, 31, .85)),
@@ -52,6 +54,15 @@
     }
 
     .invitation[hidden], .invitation:not([hidden]) ~ .page { display: none; }
+
+    .invitation::before {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 45%, #ee78b84a, #b7407a23 32%, transparent 65%);
+      pointer-events: none;
+      content: "";
+    }
 
     .invitation-content {
       display: grid;
@@ -67,6 +78,21 @@
       aspect-ratio: 1.36;
       perspective: 880px;
     }
+
+    .envelope::before, .envelope::after, .envelope-seal::after {
+      position: absolute;
+      z-index: 5;
+      width: clamp(16px, 6vw, 32px);
+      aspect-ratio: 1;
+      background: radial-gradient(circle, #fff 17%, #ffe8f6 36%, #ffa4ce 74%);
+      clip-path: polygon(50% 0, 57% 43%, 100% 50%, 57% 57%, 50% 100%, 43% 57%, 0 50%, 43% 43%);
+      opacity: 0;
+      pointer-events: none;
+      content: "";
+    }
+
+    .envelope::before { top: 9%; left: 5%; --spark-delay: .76s; }
+    .envelope::after { top: 69%; right: -2%; --spark-delay: 1.08s; }
 
     .invitation-paper {
       position: absolute;
@@ -104,6 +130,7 @@
       position: absolute;
       z-index: 2;
       inset: 48% 0 0;
+      overflow: hidden;
       border: 3px solid #f8b3d7;
       border-radius: 8px 8px 18px 18px;
       background:
@@ -112,6 +139,16 @@
         var(--rose-chrome);
       box-shadow: inset 0 0 0 2px #a73571, inset 0 -4px 8px #852150a0,
         0 5px 0 #852150, 0 14px 26px #150711bf;
+    }
+
+    .envelope-pocket::after {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(106deg, transparent 39%, #ffe6f470 46%, #ffeffadb 50%, transparent 62%)
+        100% 50% / 300% 100% no-repeat;
+      opacity: 0;
+      pointer-events: none;
+      content: "";
     }
 
     .envelope-flap {
@@ -141,6 +178,8 @@
       box-shadow: inset 0 0 0 2px #b84d80, 0 3px 5px #44112d9c;
     }
 
+    .envelope-seal::after { top: -13%; right: -18%; --spark-delay: 1.45s; }
+
     .invitation-open {
       min-height: 52px;
       padding: 7px 30px 10px;
@@ -158,30 +197,82 @@
     .invitation-open:disabled { cursor: default; }
     #calendar-title:focus { outline: none; }
 
+    @media (max-height: 480px) and (orientation: landscape) {
+      .invitation { padding-block: 18px; }
+      .invitation-content { width: min(100%, 76svh); gap: 18px; }
+      .invitation-paper { padding-top: 9px; }
+      .invitation-paper h1 { font-size: clamp(23px, 9svh, 39px); }
+    }
+
     @media (prefers-reduced-motion: no-preference) {
-      .invitation-content { animation: invitation-arrive .68s ease-out both; }
-      .invitation[data-opening] { animation: invitation-depart 1.08s ease both; }
-      .invitation[data-opening] .envelope-flap { animation: envelope-unfold .65s ease-in-out both; }
-      .invitation[data-opening] .envelope-seal { animation: seal-release .27s ease-out both; }
-      .invitation[data-opening] .invitation-paper { animation: paper-rise .75s .15s cubic-bezier(.2, .7, .28, 1) both; }
-      .invitation[data-opening] .invitation-open { animation: seal-release .24s ease-out both; }
+      .invitation::before { animation: invitation-light 1.9s ease-out both; }
+      .envelope { animation: invitation-arrive 1.04s cubic-bezier(.18, .7, .29, 1) both; }
+      .invitation-paper h1 { animation: invitation-detail .64s .34s ease-out both; }
+      .invitation-open { animation: invitation-detail .48s .65s ease-out both; }
+      .invitation-open:focus-visible { animation: none; }
+      .envelope-pocket::after { animation: envelope-reflection 1.15s .55s ease-in-out both; }
+      .envelope::before, .envelope::after, .envelope-seal::after {
+        animation: envelope-glint .7s ease-out var(--spark-delay) both;
+      }
+
+      @supports (background-clip: text) or (-webkit-background-clip: text) {
+        .invitation-paper .chrome-title { animation: title-reflection 1.4s .67s ease-in-out both; }
+      }
+
+      .invitation[data-opening] { animation: invitation-depart 1.57s ease both; }
+      .invitation[data-opening] .envelope-flap { animation: envelope-unfold .79s .12s both; }
+      .invitation[data-opening] .envelope-seal { animation: seal-release .32s ease-in both; }
+      .invitation[data-opening] .envelope-seal::after { animation: envelope-glint .32s ease-out both; }
+      .invitation[data-opening] .invitation-paper { animation: paper-rise 1s .36s cubic-bezier(.19, .69, .29, 1) both; }
+      .invitation[data-opening] .envelope-pocket { animation: pocket-drop .6s .68s ease-in both; }
+      .invitation[data-opening] .invitation-open { animation: seal-release .24s ease-in both; }
+      .invitation[data-opening][hidden] ~ .page .wrap { animation: invitation-detail .55s ease-out both; }
+    }
+
+    @keyframes invitation-light {
+      from { opacity: .1; transform: scale(.68); }
+      to { opacity: 1; transform: scale(1); }
     }
 
     @keyframes invitation-arrive {
-      from { opacity: 0; transform: translateY(18px) scale(.96); }
+      0% {
+        opacity: 0;
+        transform: perspective(850px) translate3d(0, 44px, -125px) rotateX(29deg) rotateY(-20deg) rotate(-7deg);
+      }
+      64% {
+        opacity: 1;
+        transform: perspective(850px) translate3d(0, -7px, 12px) rotateX(-5deg) rotateY(4deg) rotate(1deg);
+      }
       to { opacity: 1; transform: none; }
     }
 
+    @keyframes invitation-detail {
+      from { opacity: 0; translate: 0 9px; }
+      to { opacity: 1; translate: 0 0; }
+    }
+
+    @keyframes envelope-reflection {
+      0% { opacity: 0; background-position: 100% 50%; }
+      20%, 76% { opacity: .75; }
+      100% { opacity: 0; background-position: 0% 50%; }
+    }
+
+    @keyframes envelope-glint {
+      0%, 100% { opacity: 0; scale: .4; }
+      37% { opacity: .93; scale: 1.12; }
+    }
+
     @keyframes invitation-depart {
-      0%, 65% { opacity: 1; }
+      0%, 77% { opacity: 1; }
       100% { opacity: 0; }
     }
 
     @keyframes envelope-unfold {
-      0% { transform: rotateX(0deg); z-index: 3; }
-      49% { transform: rotateX(90deg); z-index: 3; }
-      50% { transform: rotateX(91deg); z-index: 0; }
-      100% { transform: rotateX(172deg); z-index: 0; }
+      0% { transform: rotateX(0deg); z-index: 3; animation-timing-function: ease-in; }
+      48% { transform: rotateX(90deg); z-index: 3; }
+      49% { transform: rotateX(91deg); z-index: 0; animation-timing-function: ease-out; }
+      74% { opacity: 1; }
+      100% { opacity: 0; transform: rotateX(172deg); z-index: 0; }
     }
 
     @keyframes seal-release {
@@ -189,8 +280,13 @@
     }
 
     @keyframes paper-rise {
-      from { transform: translateY(0); }
-      to { transform: translateY(-26%) scale(1.04); }
+      0% { transform: none; }
+      82%, 100% { transform: translateY(-43%) scale(1.06); }
+    }
+
+    @keyframes pocket-drop {
+      from { opacity: 1; translate: 0 0; }
+      to { opacity: 0; translate: 0 22px; }
     }
 
     .page {
@@ -847,8 +943,10 @@
       button.addEventListener("click", async () => {
         button.disabled = true;
         invitation.dataset.opening = "";
-        await Promise.allSettled(invitation.getAnimations().map(animation => animation.finished));
+        const departure = invitation.getAnimations().find(animation => animation.animationName === "invitation-depart");
+        if (departure) await departure.finished.catch(() => {});
         invitation.hidden = true;
+        window.scrollTo(0, 0);
         document.querySelector("#calendar-title")?.focus({ preventScroll: true });
       }, { once: true });
       invitation.hidden = false;
