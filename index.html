@@ -5,7 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#47132f">
   <title>Calendario de Amor para Erika</title>
+  <link rel="preload" href="assets/fonts/unifrakturmaguntia.woff2" as="font" type="font/woff2" crossorigin>
   <style>
+    @font-face {
+      font-family: "UnifrakturMaguntia";
+      src: url("assets/fonts/unifrakturmaguntia.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+    }
+
     :root {
       color-scheme: light;
       --berry: #781743;
@@ -13,7 +22,10 @@
       --cream: #fff1f8;
       --blush: #ffbbdf;
       --ink: #54213e;
-      --romantic-font: "Segoe Script", "Brush Script MT", "URW Chancery L", cursive;
+      --gothic-font: "UnifrakturMaguntia", "Old English Text MT", Georgia, serif;
+      --reading-font: "Segoe UI", system-ui, sans-serif;
+      --rose-chrome: linear-gradient(172deg, #fff3fb 2%, #ffadcf 14%, #e75291 28%,
+        #aa235f 37%, #ff9fc9 44%, #fff2fa 51%, #c03274 59%, #f56aa6 74%, #8b1851 89%, #ffc4e2 100%);
     }
 
     * { box-sizing: border-box; }
@@ -23,7 +35,7 @@
       min-height: 100vh;
       color: var(--ink);
       background: #211a1f;
-      font-family: var(--romantic-font);
+      font-family: var(--reading-font);
     }
 
     .page {
@@ -171,30 +183,62 @@
     .eyebrow {
       margin: 0 0 12px;
       color: var(--blush);
-      font-family: var(--romantic-font);
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: .08em;
+      font-family: var(--gothic-font);
+      font-size: clamp(19px, 3vw, 25px);
+      line-height: 1.15;
+      text-shadow: 0 2px 6px #390b26;
     }
 
     h1 {
       margin: 0;
       color: var(--cream);
-      font-size: clamp(30px, 6.8vw, 68px);
-      font-weight: 400;
-      letter-spacing: -.02em;
-      line-height: 1.12;
-      text-shadow: 0 3px 18px #390b26;
+      font: 400 clamp(39px, 8.1vw, 88px)/1.06 var(--gothic-font);
+      text-wrap: balance;
     }
 
-    h1 .for-erika { color: var(--blush); font-size: .76em; font-style: italic; letter-spacing: .01em; }
+    .title-line { position: relative; display: inline-block; max-width: 100%; }
+    .title-line.for-erika { margin-top: .1em; font-size: .74em; }
+    .chrome-title { display: inline-block; color: #ffb4d6; }
+
+    .letter-spark {
+      position: absolute;
+      z-index: 1;
+      width: .32em;
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      filter: drop-shadow(0 0 .075em #ffa0c8);
+      pointer-events: none;
+    }
+
+    .letter-spark::before {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle, #fff 15%, #fff0fa 36%, #ffa4ce 77%);
+      clip-path: polygon(50% 0, 57% 43%, 100% 50%, 57% 57%, 50% 100%, 43% 57%, 0 50%, 43% 43%);
+      content: "";
+    }
+
+    .letter-spark:first-of-type { top: 21%; left: 6%; }
+    .letter-spark:last-of-type { top: 62%; left: 95%; }
+    .for-erika .letter-spark { top: 26%; left: 81%; }
+
+    @supports (background-clip: text) or (-webkit-background-clip: text) {
+      .chrome-title {
+        color: transparent;
+        background: var(--rose-chrome);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-stroke: .65px #af3368;
+        paint-order: stroke fill;
+        filter: url("#rose-letter-bevel") drop-shadow(0 2px 0 #651137) drop-shadow(0 4px 8px #300b20);
+      }
+    }
 
     .intro {
       max-width: 470px;
       margin: 18px auto 0;
       color: #ffe3f3;
-      font-family: var(--romantic-font);
-      font-size: 18px;
+      font-size: clamp(16px, 2.5vw, 18px);
       line-height: 1.5;
       text-shadow: 0 2px 6px #390b26;
     }
@@ -319,9 +363,9 @@
       position: absolute;
       top: 12px;
       left: 14px;
-      font-family: var(--romantic-font);
-      font-size: 18px;
-      font-weight: 700;
+      font-family: var(--gothic-font);
+      font-size: 22px;
+      line-height: 1;
       text-shadow: 0 1px 2px #260c22, 0 0 6px rgba(27, 7, 24, .8);
     }
 
@@ -352,18 +396,16 @@
     .hint {
       margin: 22px 0 0;
       color: #ffd7eb;
-      font-family: var(--romantic-font);
-      font-size: 16px;
-      letter-spacing: .04em;
+      font-family: var(--gothic-font);
+      font-size: 20px;
       text-align: center;
     }
 
     footer {
       margin-top: 37px;
       color: #ffd7eb;
-      font-family: var(--romantic-font);
-      font-size: 14px;
-      letter-spacing: .04em;
+      font-family: var(--gothic-font);
+      font-size: 18px;
       text-align: center;
     }
 
@@ -380,7 +422,7 @@
       color: var(--ink);
       background: #fff3f9;
       box-shadow: 0 25px 80px rgba(45, 5, 29, .58);
-      font-family: "Segoe UI", system-ui, sans-serif;
+      font-family: var(--reading-font);
     }
 
     .modal[open] {
@@ -406,7 +448,7 @@
 
     .card-bar { border-bottom: 1px solid #efbdd7; }
     .card-nav { border-top: 1px solid #efbdd7; }
-    .card-day { margin: 0; color: var(--berry); font-size: .875rem; font-weight: 700; }
+    .card-day { margin: 0; color: var(--berry); font: 400 1.12rem/1.2 var(--gothic-font); }
 
     .card-body {
       min-height: 0;
@@ -433,10 +475,21 @@
     .card-heading h2 {
       margin: 0;
       color: var(--berry);
-      font: 700 clamp(1.35rem, 4vw, 1.85rem)/1.2 "Segoe UI", system-ui, sans-serif;
+      font: 400 clamp(1.65rem, 5vw, 2.25rem)/1.13 var(--gothic-font);
+      text-wrap: balance;
     }
 
     .card-heading h2:focus { outline: none; }
+
+    @supports (background-clip: text) or (-webkit-background-clip: text) {
+      .card-heading h2 {
+        color: transparent;
+        background: linear-gradient(#9d3262, #781743 45%, #b3336b 50%, #65113c 59%, #8b1a52);
+        -webkit-background-clip: text;
+        background-clip: text;
+        filter: drop-shadow(0 1px 0 #f3b7d3);
+      }
+    }
 
     .card-message { font-size: 1rem; line-height: 1.65; }
     .card-message p, .card-message ol { margin: 0; }
@@ -552,7 +605,7 @@
       .calendar { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 9px; }
       .door { min-height: 88px; }
       .door::after { right: 8px; bottom: 6px; }
-      .number { top: 9px; left: 9px; font-size: 14px; line-height: 1.2; }
+      .number { top: 9px; left: 9px; font-size: 18px; }
       .icon { width: 42px; height: 42px; margin-top: 14px; }
       footer { margin-top: 27px; }
     }
@@ -563,8 +616,23 @@
       .icon { width: 35px; height: 35px; }
     }
 
+    @media (max-width: 348px) {
+      .title-line:not(.for-erika) .letter-spark:first-of-type { top: 18%; left: 23%; }
+      .title-line:not(.for-erika) .letter-spark:last-of-type { top: 75%; left: 72%; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+
+    @media (forced-colors: active) {
+      .chrome-title, .card-heading h2 {
+        color: CanvasText;
+        background: none;
+        -webkit-text-stroke: 0;
+        filter: none;
+      }
+      .letter-spark { display: none; }
     }
   </style>
 </head>
@@ -582,13 +650,32 @@
     <div class="wrap">
       <header>
         <p class="eyebrow">Un detalle hecho para ti</p>
-        <h1>Calendario de Amor<br><span class="for-erika">para Erika</span></h1>
+        <h1>
+          <span class="title-line">
+            <span class="chrome-title">Calendario de Amor</span>
+            <i class="letter-spark" aria-hidden="true"></i>
+            <i class="letter-spark" aria-hidden="true"></i>
+          </span><br>
+          <span class="title-line for-erika">
+            <span class="chrome-title">para Erika</span>
+            <i class="letter-spark" aria-hidden="true"></i>
+          </span>
+        </h1>
         <p class="intro">Erika, abre una ventana cada día y descubre una sorpresa para celebrar todo el amor que siento por ti.</p>
         <div class="ornament" aria-hidden="true">♥</div>
       </header>
 
       <svg class="figure-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
         <defs>
+          <filter id="rose-letter-bevel" x="-8%" y="-14%" width="116%" height="128%" color-interpolation-filters="sRGB">
+            <feGaussianBlur in="SourceAlpha" stdDeviation=".88" result="rounded"/>
+            <feSpecularLighting in="rounded" surfaceScale="3.4" specularConstant="1.05" specularExponent="19"
+              lighting-color="#fff5fc" result="light">
+              <feDistantLight azimuth="225" elevation="34"/>
+            </feSpecularLighting>
+            <feComposite in="light" in2="SourceAlpha" operator="in" result="edge-highlight"/>
+            <feBlend in="SourceGraphic" in2="edge-highlight" mode="screen"/>
+          </filter>
           <linearGradient id="chrome-pink" x1="20%" y1="0%" x2="80%" y2="100%">
             <stop offset="0" stop-color="#fff8fc"/>
             <stop offset=".16" stop-color="#ff9bc8"/>
@@ -667,7 +754,7 @@
       </section>
 
       <p class="hint">♥ Toca una ventana y deja que hable el corazón ♥</p>
-      <footer>HECHO CON AMOR, PARA COMPARTIR AMOR</footer>
+      <footer>Hecho con amor, para compartir amor</footer>
     </div>
   </main>
 
