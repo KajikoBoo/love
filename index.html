@@ -455,7 +455,16 @@
 
     .card-note strong { color: var(--berry); }
     .card-note p { margin: 4px 0 0; }
-    .surprise-photo { display: block; width: 100%; max-height: min(38dvh, 300px); margin: 16px 0 0; border-radius: 10px; object-fit: contain; }
+    .surprise-photo {
+      display: block;
+      max-width: 100%;
+      max-height: min(70dvh, 520px);
+      margin: 16px auto 0;
+      border: 1px solid #efbdd7;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(120, 23, 67, .14);
+    }
+
     .card-note[hidden], .surprise-photo[hidden], .card-link[hidden] { display: none; }
 
     @keyframes arrive {
@@ -507,6 +516,7 @@
       .door::after { right: 8px; bottom: 6px; }
       .number { top: 9px; left: 9px; font-size: 14px; line-height: 1.2; }
       .icon { width: 42px; height: 42px; margin-top: 14px; }
+      .surprise-photo { max-height: none; }
       footer { margin-top: 27px; }
     }
 
@@ -643,7 +653,7 @@
         <strong id="modal-note-label"></strong>
         <p id="modal-note-text"></p>
       </aside>
-      <img class="surprise-photo" id="modal-photo" src="assets/erika.png" alt="Una foto especial de Erika" hidden>
+      <img class="surprise-photo" id="modal-photo" alt="" decoding="async" hidden>
     </div>
     <nav class="card-nav" aria-label="Cambiar de día">
       <button class="card-button" id="previous-day" type="button"><span aria-hidden="true">←</span> Anterior</button>
@@ -655,6 +665,7 @@
     const surprises = [
       {
         title: "Bienvenida a tu calendario de amor",
+        photo: { src: "assets/fotos/dia-01.webp", alt: "Gatito negro con lentes y un corazón rosa que dice Erika." },
         paragraphs: [
           "Mi Erika preciosa, hice este calendario para ti con muchísimo amor. Le dediqué mi tiempo para que tuvieras un regalito hecho por mí y una sorpresa distinta cada día.",
           "Espero que lo disfrutes, mi amor. Quiero que siempre sepas lo muchísimo que te amo. ♡"
@@ -692,6 +703,7 @@
       },
       {
         title: "Cada día te amo más",
+        photo: { src: "assets/fotos/dia-05.webp", alt: "Selfi frente al espejo con sudadera clara." },
         paragraphs: [
           "Mi Erika hermosa, eres el amor de mi vida. Te escribo esto con los ojos llorosos porque a veces me gana lo grande que es el cariño que siento por ti.",
           "Cada día crece un poquito más. Cuando pienso en ti se me olvida el resto y solo quiero decirte cuánto te amo. ♡"
@@ -746,6 +758,7 @@
       },
       {
         title: "Tres cosas que amo de ti",
+        photo: { src: "assets/fotos/dia-11.webp", alt: "Retrato doble con un collar y un fondo rosa." },
         list: [
           "Tu forma de ser y tu forma de amar.",
           "Tu personalidad y ese estilo tuyo que combina tan bien con el mío.",
@@ -787,6 +800,7 @@
       },
       {
         title: "Me enamoro más de ti",
+        photo: { src: "assets/fotos/dia-17.webp", alt: "Selfi doble frente al espejo con un teléfono rosa." },
         paragraphs: [
           "Mi Erika preciosa, mi amor por ti crece cada minuto. Hasta mientras escribo esto siento que me enamoro un poquito más de ti. En serio, me tienes loco.",
           "Quiero hacerte tantos detalles que a veces me falta tiempo para todo lo que tengo en mente. Te amo muchísimo, mi niña hermosa. ♡"
@@ -814,6 +828,7 @@
       },
       {
         title: "La luz de mis días",
+        photo: { src: "assets/fotos/dia-21.webp", alt: "Dos selfis frente al espejo con una falda de mezclilla." },
         paragraphs: [
           "Mi Erika, te pienso a cada rato. Eres la luz que alegra mis días, y hasta en los días malos me siguen dando ganas de hablar contigo.",
           "Eres todo para mí, mi niña preciosa. ♡"
@@ -834,6 +849,7 @@
       },
       {
         title: "Con todo mi corazón, Erika",
+        photo: { src: "assets/erika.png", alt: "Una foto especial de Erika." },
         paragraphs: [
           "Eres el amor de mi vida, Erika. Espero poder hacerte feliz y que hayas disfrutado este detalle que hice para ti.",
           "Tengo muchas ganas de verte en persona y seguir amándote con todo mi corazón, mi niña preciosa. ♡"
@@ -904,7 +920,12 @@
         [modalNoteLabel.textContent, modalNoteText.textContent] = surprise.note;
       }
 
-      surprisePhoto.hidden = day !== 24;
+      surprisePhoto.removeAttribute("src");
+      surprisePhoto.hidden = !surprise.photo;
+      if (surprise.photo) {
+        surprisePhoto.alt = surprise.photo.alt;
+        surprisePhoto.src = surprise.photo.src;
+      }
       previousDay.disabled = day === 1;
       nextDay.disabled = day === surprises.length;
       if (!modal.open) modal.showModal();
