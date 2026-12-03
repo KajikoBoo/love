@@ -38,6 +38,161 @@
       font-family: var(--reading-font);
     }
 
+    .invitation {
+      display: grid;
+      min-height: 100vh;
+      min-height: 100svh;
+      place-items: center;
+      padding: 30px 18px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 42%, rgba(151, 30, 91, .48), transparent 60%),
+        linear-gradient(rgba(26, 5, 19, .72), rgba(42, 6, 31, .85)),
+        url("assets/fondo-amor.png") center / cover no-repeat;
+    }
+
+    .invitation[hidden], .invitation:not([hidden]) ~ .page { display: none; }
+
+    .invitation-content {
+      display: grid;
+      justify-items: center;
+      gap: 30px;
+      width: min(100%, 465px);
+      text-align: center;
+    }
+
+    .envelope {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1.36;
+      perspective: 880px;
+    }
+
+    .invitation-paper {
+      position: absolute;
+      z-index: 1;
+      inset: 0 8% 14%;
+      padding: clamp(12px, 4vw, 24px) 12px 0;
+      border: 2px solid #e38db7;
+      border-radius: 14px 14px 4px 4px;
+      background:
+        url("assets/cruz-cromada.webp") left 13px top 13px / clamp(15px, 5vw, 23px) auto no-repeat,
+        url("assets/cruz-cromada.webp") right 13px top 13px / clamp(15px, 5vw, 23px) auto no-repeat,
+        radial-gradient(ellipse at 50% 28%, #fffafd 5%, #ffe0ee 52%, #f7a7cb);
+      box-shadow: 0 0 0 1px #8b255b, 0 8px 22px rgba(48, 5, 31, .4);
+    }
+
+    .invitation-paper::before {
+      position: absolute;
+      inset: 5px;
+      border: 1px solid rgba(156, 51, 103, .38);
+      border-radius: 9px 9px 0 0;
+      content: "";
+      pointer-events: none;
+    }
+
+    .invitation-paper h1 {
+      color: var(--berry);
+      font: 400 clamp(33px, 11vw, 60px)/.99 var(--gothic-font);
+    }
+
+    .invitation-from, .invitation-to { display: block; }
+    .invitation-from { margin-bottom: .2em; font-size: .46em; line-height: 1.2; }
+    .invitation-to { margin-top: .08em; font-size: .64em; line-height: 1.1; }
+
+    .envelope-pocket {
+      position: absolute;
+      z-index: 2;
+      inset: 48% 0 0;
+      border: 3px solid #f8b3d7;
+      border-radius: 8px 8px 18px 18px;
+      background:
+        linear-gradient(152deg, transparent 48%, #ffe0ec85 49%, transparent 50%) left / 50% 100% no-repeat,
+        linear-gradient(208deg, transparent 48%, #ffe0ec85 49%, transparent 50%) right / 50% 100% no-repeat,
+        var(--rose-chrome);
+      box-shadow: inset 0 0 0 2px #a73571, inset 0 -4px 8px #852150a0,
+        0 5px 0 #852150, 0 14px 26px #150711bf;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      z-index: 3;
+      inset: 48% 3px auto;
+      height: 36%;
+      transform-origin: top center;
+      clip-path: polygon(0 0, 100% 0, 52% 100%, 48% 100%);
+      background: linear-gradient(167deg, #fff1fa 1%, #e672a7 17%, #9b2c61 38%,
+        #ffadcf 57%, #f882b2 76%, #9d295e 100%);
+    }
+
+    .envelope-seal {
+      position: absolute;
+      z-index: 4;
+      top: 82%;
+      left: 50%;
+      width: clamp(40px, 13vw, 62px);
+      aspect-ratio: 1;
+      translate: -50% -50%;
+      border: 2px solid #ffdbed;
+      border-radius: 50%;
+      background:
+        url("assets/cruz-cromada.webp") center / 56% auto no-repeat,
+        radial-gradient(circle at 35% 25%, #ffd9ed, #cf508b 42%, #81214d 74%, #db6ba2 95%);
+      box-shadow: inset 0 0 0 2px #b84d80, 0 3px 5px #44112d9c;
+    }
+
+    .invitation-open {
+      min-height: 52px;
+      padding: 7px 30px 10px;
+      border: 2px solid #ffcfeb;
+      border-radius: 10px;
+      color: #571033;
+      background: linear-gradient(#fff0fa, #f3a5ce 46%, #dc6da6 49%, #ffbde0);
+      box-shadow: 0 4px 0 #8e265b, 0 8px 18px #1e0619a3, inset 0 0 0 1px #a33d75;
+      font: 400 26px/1.2 var(--gothic-font);
+      cursor: pointer;
+    }
+
+    .invitation-open:hover { background: linear-gradient(#fff9fc, #ffc2e0 46%, #ed8bbe 49%, #ffd3e9); }
+    .invitation-open:focus-visible { outline: 3px solid #fff0f9; outline-offset: 5px; }
+    .invitation-open:disabled { cursor: default; }
+    #calendar-title:focus { outline: none; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .invitation-content { animation: invitation-arrive .68s ease-out both; }
+      .invitation[data-opening] { animation: invitation-depart 1.08s ease both; }
+      .invitation[data-opening] .envelope-flap { animation: envelope-unfold .65s ease-in-out both; }
+      .invitation[data-opening] .envelope-seal { animation: seal-release .27s ease-out both; }
+      .invitation[data-opening] .invitation-paper { animation: paper-rise .75s .15s cubic-bezier(.2, .7, .28, 1) both; }
+      .invitation[data-opening] .invitation-open { animation: seal-release .24s ease-out both; }
+    }
+
+    @keyframes invitation-arrive {
+      from { opacity: 0; transform: translateY(18px) scale(.96); }
+      to { opacity: 1; transform: none; }
+    }
+
+    @keyframes invitation-depart {
+      0%, 65% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    @keyframes envelope-unfold {
+      0% { transform: rotateX(0deg); z-index: 3; }
+      49% { transform: rotateX(90deg); z-index: 3; }
+      50% { transform: rotateX(91deg); z-index: 0; }
+      100% { transform: rotateX(172deg); z-index: 0; }
+    }
+
+    @keyframes seal-release {
+      to { opacity: 0; scale: .84; }
+    }
+
+    @keyframes paper-rise {
+      from { transform: translateY(0); }
+      to { transform: translateY(-26%) scale(1.04); }
+    }
+
     .page {
       position: relative;
       min-height: 100vh;
@@ -668,6 +823,37 @@
   </style>
 </head>
 <body>
+  <section class="invitation" aria-labelledby="invitation-title" hidden>
+    <div class="invitation-content">
+      <div class="envelope">
+        <div class="invitation-paper">
+          <h1 id="invitation-title">
+            <span class="invitation-from">De parte de</span>
+            <span class="chrome-title">Lucas</span>
+            <span class="invitation-to">para Erika</span>
+          </h1>
+        </div>
+        <div class="envelope-pocket" aria-hidden="true"></div>
+        <div class="envelope-flap" aria-hidden="true"></div>
+        <div class="envelope-seal" aria-hidden="true"></div>
+      </div>
+      <button class="invitation-open" type="button">Abrir carta</button>
+    </div>
+  </section>
+  <script>
+    {
+      const invitation = document.querySelector(".invitation");
+      const button = invitation.querySelector(".invitation-open");
+      button.addEventListener("click", async () => {
+        button.disabled = true;
+        invitation.dataset.opening = "";
+        await Promise.allSettled(invitation.getAnimations().map(animation => animation.finished));
+        invitation.hidden = true;
+        document.querySelector("#calendar-title")?.focus({ preventScroll: true });
+      }, { once: true });
+      invitation.hidden = false;
+    }
+  </script>
   <main class="page">
     <div class="backdrop" aria-hidden="true">
       <div class="backdrop-pan"></div>
@@ -681,7 +867,7 @@
     <div class="wrap">
       <header>
         <p class="eyebrow">Un detalle hecho para ti</p>
-        <h1>
+        <h1 id="calendar-title" tabindex="-1">
           <span class="title-line">
             <span class="chrome-title">Calendario de Amor</span>
             <i class="letter-spark" aria-hidden="true"></i>
